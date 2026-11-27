@@ -86,11 +86,11 @@
                     <a href="#hero" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">倒數</a>
                     <a href="#transport" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">航班轉乘</a>
                     <a href="#map" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">雪道地圖</a>
-                    <a href="#rental" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:bg-sky-50 hover:text-sky-700 transition">裝備租借</a>
                     <a href="#gear-guide" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">板型品牌</a>
                     <a href="#fitness" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">體能特訓</a>
                     <a href="#gear" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">穿搭行李</a>
                     <a href="#industry-news" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">產業小知識</a>
+                    <a href="#food" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">周邊美食</a>
                     <a href="#quiz" class="px-3 py-2 rounded-lg bg-amber-500 text-white hover:bg-amber-600 transition ml-1">隨堂考</a>
                 </nav>
             </div>
@@ -99,12 +99,12 @@
                 <a href="#hero" class="shrink-0 px-3 py-1.5 rounded-full bg-sky-100 text-sky-900">🏔️ 倒數</a>
                 <a href="#transport" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">✈️ 航班轉乘</a>
                 <a href="#map" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">🗺️ 雪道地圖</a>
-                <a href="#rental" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">🎿 租借試算</a>
                 <a href="#gear-guide" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">🏂 板型品牌</a>
                 <a href="#fitness" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">💪 體能</a>
                 <a href="#gear" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">🧥 穿搭行李</a>
                 <a href="#industry-news" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">📰 產業知識</a>
                 <a href="#quiz" class="shrink-0 px-3 py-1.5 rounded-full bg-amber-100 text-amber-900">📝 隨堂考</a>
+                <a href="#food" class="shrink-0 px-3 py-1.5 rounded-full bg-rose-100 text-rose-900">🍜 周邊美食</a>
             </nav>
         </div>
     </header>
@@ -484,165 +484,6 @@
         </section>
 
         <!-- ==========================================
-             新增區塊 B：裝備租借價目表與費用試算 (Salomon Rental)
-             ========================================== -->
-        <section id="rental" class="scroll-mt-28">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-                <div class="flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-sky-900 text-white flex items-center justify-center text-xl shadow">🎿</span>
-                    <div>
-                        <h2 class="text-xl sm:text-2xl font-black text-sky-950">官方裝備租借價目表 & 費用試算</h2>
-                        <p class="text-slate-500 text-xs sm:text-sm">岩原官方 Salomon 租借中心（營業時間 07:30～夜滑結束）</p>
-                    </div>
-                </div>
-                <a href="https://iwa-ppara.com/rental/" target="_blank" rel="noopener noreferrer"
-                    class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition">
-                    <span>🔗 官方租借說明頁</span>
-                    <span>↗</span>
-                </a>
-            </div>
-
-            <!-- 重要警告橫幅 -->
-            <div class="mb-6 rounded-2xl bg-rose-50 border-2 border-rose-200 p-4 sm:p-5 flex items-start gap-3">
-                <span class="text-2xl shrink-0">⚠️</span>
-                <div class="text-sm text-rose-900 leading-relaxed">
-                    <strong class="font-black">重要提醒：</strong>岩原官方租借中心<strong class="underline decoration-rose-400 decoration-2">【不提供】手套、雪鏡、毛帽、脖圍、防摔褲</strong>等貼身小物租借，請務必在台灣先準備好！
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- 左側：官方成人租借價目表 -->
-                <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border border-sky-100 shadow-sm">
-                    <h3 class="font-black text-sky-950 text-base mb-4">📋 成人官方租借價目表（日圓 ¥）</h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                            <thead>
-                                <tr class="bg-sky-50 text-sky-900 border-b border-sky-100">
-                                    <th class="py-3 px-3 rounded-tl-xl font-bold">租借方案</th>
-                                    <th class="py-3 px-2 font-bold text-right">1日</th>
-                                    <th class="py-3 px-2 font-bold text-right">2日</th>
-                                    <th class="py-3 px-2 font-bold text-right">3日</th>
-                                    <th class="py-3 px-3 rounded-tr-xl font-bold text-right">第4天起</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100">
-                                <tr class="hover:bg-sky-50/40">
-                                    <td class="py-3 px-3">
-                                        <div class="font-bold text-sky-950">全套 Full Set</div>
-                                        <div class="text-[11px] text-slate-500">雪衣雪褲＋雪板＋雪鞋(雙板含杖)</div>
-                                    </td>
-                                    <td class="py-3 px-2 text-right font-bold tabular-nums">¥8,500</td>
-                                    <td class="py-3 px-2 text-right font-bold tabular-nums">¥13,000</td>
-                                    <td class="py-3 px-2 text-right font-bold tabular-nums">¥16,500</td>
-                                    <td class="py-3 px-3 text-right text-slate-600 tabular-nums">+¥3,500/日</td>
-                                </tr>
-                                <tr class="hover:bg-sky-50/40">
-                                    <td class="py-3 px-3">
-                                        <div class="font-bold text-sky-950">雪具組 Set</div>
-                                        <div class="text-[11px] text-slate-500">雪板＋雪鞋（雙板含雪杖）</div>
-                                    </td>
-                                    <td class="py-3 px-2 text-right font-bold tabular-nums">¥5,000</td>
-                                    <td class="py-3 px-2 text-right font-bold tabular-nums">¥8,000</td>
-                                    <td class="py-3 px-2 text-right font-bold tabular-nums">¥10,000</td>
-                                    <td class="py-3 px-3 text-right text-slate-600 tabular-nums">+¥2,000/日</td>
-                                </tr>
-                                <tr class="hover:bg-sky-50/40">
-                                    <td class="py-3 px-3">
-                                        <div class="font-bold text-sky-950">雪衣雪褲組 Wear</div>
-                                        <div class="text-[11px] text-slate-500">防風防水雪衣＋雪褲</div>
-                                    </td>
-                                    <td class="py-3 px-2 text-right font-bold tabular-nums">¥4,500</td>
-                                    <td class="py-3 px-2 text-right font-bold tabular-nums">¥7,000</td>
-                                    <td class="py-3 px-2 text-right font-bold tabular-nums">¥8,500</td>
-                                    <td class="py-3 px-3 text-right text-slate-600 tabular-nums">+¥1,500/日</td>
-                                </tr>
-                                <tr class="hover:bg-sky-50/40">
-                                    <td class="py-3 px-3">
-                                        <div class="font-bold text-sky-950">安全帽 Helmet</div>
-                                        <div class="text-[11px] text-slate-500">強烈建議新手加租</div>
-                                    </td>
-                                    <td class="py-3 px-2 text-right font-bold tabular-nums">¥1,000</td>
-                                    <td class="py-3 px-2 text-right font-bold tabular-nums">¥1,500</td>
-                                    <td class="py-3 px-2 text-right font-bold tabular-nums">¥2,000</td>
-                                    <td class="py-3 px-3 text-right text-slate-600 tabular-nums">+¥500/日</td>
-                                </tr>
-                                <tr class="bg-amber-50/40 hover:bg-amber-50/70">
-                                    <td class="py-3 px-3">
-                                        <div class="font-bold text-amber-900">平日限定換板 A</div>
-                                        <div class="text-[11px] text-amber-700">全套適用，可自由互換單/雙板</div>
-                                    </td>
-                                    <td class="py-3 px-2 text-right font-bold text-amber-900 tabular-nums">¥10,000</td>
-                                    <td class="py-3 px-2 text-right font-bold text-amber-900 tabular-nums">¥15,500</td>
-                                    <td class="py-3 px-2 text-right font-bold text-amber-900 tabular-nums">¥19,500</td>
-                                    <td class="py-3 px-3 text-right text-amber-800 tabular-nums">+¥4,000/日</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- 右側：互動式費用試算器 -->
-                <div class="lg:col-span-5 bg-gradient-to-br from-sky-900 to-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-lg flex flex-col justify-between">
-                    <div>
-                        <h3 class="font-black text-lg mb-4 flex items-center gap-2">
-                            <span>🧮</span> 租借費用即時試算
-                        </h3>
-
-                        <!-- 1. 選擇方案 -->
-                        <div class="mb-4">
-                            <label for="rentalPlanSelect" class="block text-xs font-bold text-sky-200 mb-1.5">選擇租借方案</label>
-                            <select id="rentalPlanSelect" onchange="calculateRental()"
-                                class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-amber-400">
-                                <option value="full" class="text-slate-900">全套 Full Set（雪衣褲＋雪板＋雪鞋）</option>
-                                <option value="set" class="text-slate-900">僅雪具組 Set（雪板＋雪鞋）</option>
-                                <option value="wear" class="text-slate-900">僅雪衣雪褲組 Wear Set</option>
-                                <option value="switchA" class="text-slate-900">平日限定換板全套 A（可換單/雙板）</option>
-                            </select>
-                        </div>
-
-                        <!-- 2. 選擇天數 -->
-                        <div class="mb-4">
-                            <label class="block text-xs font-bold text-sky-200 mb-1.5">租借天數</label>
-                            <div class="grid grid-cols-5 gap-2" id="rentalDaysBtns">
-                                <button type="button" onclick="setRentalDays(1)" data-day="1" class="rental-day-btn py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 transition">1天</button>
-                                <button type="button" onclick="setRentalDays(2)" data-day="2" class="rental-day-btn py-2 rounded-xl text-xs font-bold bg-amber-500 text-white shadow transition">2天</button>
-                                <button type="button" onclick="setRentalDays(3)" data-day="3" class="rental-day-btn py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 transition">3天</button>
-                                <button type="button" onclick="setRentalDays(4)" data-day="4" class="rental-day-btn py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 transition">4天</button>
-                                <button type="button" onclick="setRentalDays(5)" data-day="5" class="rental-day-btn py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 transition">5天</button>
-                            </div>
-                        </div>
-
-                        <!-- 3. 加租安全帽 & 匯率 -->
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 bg-white/10 rounded-2xl p-3.5 border border-white/15">
-                            <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                                <input type="checkbox" id="rentalHelmetCheck" checked onchange="calculateRental()"
-                                    class="w-5 h-5 rounded text-amber-500 focus:ring-amber-400 cursor-pointer">
-                                <span class="text-sm font-bold">加租安全帽 🪖</span>
-                            </label>
-                            <div class="flex items-center gap-1.5 text-xs">
-                                <span class="text-sky-200">匯率:</span>
-                                <input type="number" id="jpyRateInput" value="0.215" step="0.005" min="0.1" max="0.5" oninput="calculateRental()"
-                                    class="w-20 rounded-lg bg-sky-950/60 border border-white/20 px-2 py-1 text-right font-bold text-amber-300 focus:outline-none">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 計算結果顯示 -->
-                    <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 border border-white/20">
-                        <div class="flex items-baseline justify-between mb-1">
-                            <span class="text-xs text-sky-200 font-bold">預估日幣總計</span>
-                            <span id="rentalTotalJpy" class="text-2xl sm:text-3xl font-black text-white tabular-nums">¥14,500</span>
-                        </div>
-                        <div class="flex items-baseline justify-between pt-2 border-t border-white/15">
-                            <span class="text-xs text-amber-200 font-bold">約合台幣 (TWD)</span>
-                            <span id="rentalTotalTwd" class="text-xl sm:text-2xl font-black text-amber-300 tabular-nums">NT$ 3,118</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==========================================
              新增區塊 C：滑雪板品牌與版型全解析 (Brands & Board Profiles)
              ========================================== -->
         <section id="gear-guide" class="scroll-mt-28 space-y-6">
@@ -809,7 +650,7 @@
         </section>
 
         <!-- ==========================================
-             區塊 3：洋蔥式穿搭模擬器 & 個人行李清單
+             區塊 4：洋蔥式穿搭模擬器 & 個人行李清單
              ========================================== -->
         <section id="gear" class="scroll-mt-28 space-y-8">
             <div class="flex items-center gap-3">
@@ -989,6 +830,40 @@
                         ↺ 重新測驗
                     </button>
                 </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             區塊 6：越後湯澤周邊美食介紹 (Echigo-Yuzawa Food Guide)
+             ========================================== -->
+        <section id="food" class="scroll-mt-28">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-sky-900 text-white flex items-center justify-center text-xl shadow">🍜</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-sky-950">越後湯澤周邊美食介紹</h2>
+                        <p class="text-slate-500 text-xs sm:text-sm">精選越後湯澤車站步行 30 分鐘內或公車可達、Google 地圖評分 4.0★ 以上的高評價名店！</p>
+                    </div>
+                </div>
+                <span id="foodCountBadge" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900 text-xs font-black">
+                    ⭐ 共收錄 19 間高分名店
+                </span>
+            </div>
+
+            <!-- 美食分類篩選列 -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5" id="foodFilterBar">
+                <button type="button" onclick="filterFood('all')" data-cat="all" class="food-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-900 text-white shadow-sm transition">全部 (19)</button>
+                <button type="button" onclick="filterFood('ramen')" data-cat="ramen" class="food-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">🍜 拉麵・沾麵</button>
+                <button type="button" onclick="filterFood('curry')" data-cat="curry" class="food-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">🍛 咖哩・豬排</button>
+                <button type="button" onclick="filterFood('yakiniku')" data-cat="yakiniku" class="food-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">🥩 燒肉</button>
+                <button type="button" onclick="filterFood('izakaya')" data-cat="izakaya" class="food-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">🍶 居酒屋</button>
+                <button type="button" onclick="filterFood('dessert')" data-cat="dessert" class="food-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">🍰 甜點・咖啡</button>
+                <button type="button" onclick="filterFood('classic')" data-cat="classic" class="food-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">🍙 越後必吃經典</button>
+            </div>
+
+            <!-- 美食卡片網格 -->
+            <div id="foodCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- 由 JS 動態渲染 -->
             </div>
         </section>
 
@@ -1182,7 +1057,7 @@
         }
 
         /* ==========================================
-           0B. 岩原互動地圖 & 裝備租借試算邏輯
+           0B. 岩原互動地圖邏輯
            ========================================== */
         const coursesData = [
             {
@@ -1290,7 +1165,6 @@
                 return c.level === filter;
             });
 
-            // 若目前選中的雪道不在篩選內，自動切換到第一個符合的雪道
             if (matched.length > 0 && !matched.some(c => c.id === selectedCourseId)) {
                 selectedCourseId = matched[0].id;
             }
@@ -1385,52 +1259,6 @@
                     <p class="text-xs sm:text-sm text-amber-950/90 leading-relaxed">${c.tip}</p>
                 </div>
             `;
-        }
-
-        // 官方租借費用試算邏輯
-        const rentalPricing = {
-            full:    { d1: 8500,  d2: 13000, d3: 16500, extra: 3500 },
-            set:     { d1: 5000,  d2: 8000,  d3: 10000, extra: 2000 },
-            wear:    { d1: 4500,  d2: 7000,  d3: 8500,  extra: 1500 },
-            switchA: { d1: 10000, d2: 15500, d3: 19500, extra: 4000 },
-            helmet:  { d1: 1000,  d2: 1500,  d3: 2000,  extra: 500  }
-        };
-
-        let selectedRentalDays = 2;
-
-        function setRentalDays(days) {
-            selectedRentalDays = days;
-            document.querySelectorAll('.rental-day-btn').forEach(btn => {
-                if (Number(btn.dataset.day) === days) {
-                    btn.className = 'rental-day-btn py-2 rounded-xl text-xs font-bold bg-amber-500 text-white shadow transition';
-                } else {
-                    btn.className = 'rental-day-btn py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 transition';
-                }
-            });
-            calculateRental();
-        }
-
-        function getPlanPrice(planKey, days) {
-            const p = rentalPricing[planKey];
-            if (days === 1) return p.d1;
-            if (days === 2) return p.d2;
-            if (days === 3) return p.d3;
-            return p.d3 + (days - 3) * p.extra;
-        }
-
-        function calculateRental() {
-            const plan = document.getElementById('rentalPlanSelect').value;
-            const addHelmet = document.getElementById('rentalHelmetCheck').checked;
-            const rate = parseFloat(document.getElementById('jpyRateInput').value) || 0.215;
-
-            let totalJpy = getPlanPrice(plan, selectedRentalDays);
-            if (addHelmet) {
-                totalJpy += getPlanPrice('helmet', selectedRentalDays);
-            }
-
-            const totalTwd = Math.round(totalJpy * rate);
-            document.getElementById('rentalTotalJpy').textContent = `¥${totalJpy.toLocaleString()}`;
-            document.getElementById('rentalTotalTwd').textContent = `NT$ ${totalTwd.toLocaleString()}`;
         }
 
         /* ==========================================
@@ -1586,7 +1414,7 @@
                 flex: '偏軟 Soft（Flex 2–4 / 10）',
                 profile: 'Flat 平底 / Rocker 反拱 / Hybrid Rocker',
                 shape: 'True Twin（雙向對稱板型，正反腳都能滑）',
-                advice: '剛起步最需要的是「輕鬆轉向」與「減少卡刃摔倒」。建議前兩天先在岩原官方 Salomon 租借中心租板練習，等學會穩定 S Turn 連續轉彎、確定自己喜歡單板或雙板後，再入手第一張屬於自己的全山板！'
+                advice: '剛起步最需要的是「輕鬆轉向」與「減少卡刃摔倒」。建議前兩天先在雪具租借店租板練習，等學會穩定 S Turn 連續轉彎、確定自己喜歡單板或雙板後，再入手第一張屬於自己的全山板！'
             },
             intermediate: {
                 title: 'Lv.2 中階進階（可順暢滑行紅線、想提升速度）',
@@ -1647,14 +1475,14 @@
         const brandDatabase = {
             snowboard: [
                 { name: 'Burton（美國）', tag: '單板界龍頭・系統最完整', desc: '現代單板運動奠基品牌，專利 The Channel 滑軌系統與 Step On 快穿固定器深受新手與玩家喜愛，經典型號 Custom 更是全山板標竿。' },
-                { name: 'Salomon（法國）', tag: '岩原官方合作品牌・高性價比', desc: '全線產品線極為均衡，從新手超好上手的 Sight / Pulse 到全山神板 Assassin，質感與耐用度俱佳，也是我們這次在岩原租借店會穿到的品牌！' },
+                { name: 'Salomon（法國）', tag: '雪場常見品牌・高性價比', desc: '全線產品線極為均衡，從新手超好上手的 Sight / Pulse 到全山神板 Assassin，質感與耐用度俱佳，在各大雪具租借店能見度非常高！' },
                 { name: 'CAPiTA（奧地利）', tag: '環保工廠・設計潮流指標', desc: '擁有自建 100% 水力發電「Mothership」超級工廠，板身輕量化與彈性表現頂尖，代表作 DOA (Defenders of Awesome) 連續多年獲獎。' },
                 { name: 'Ride（美國）', tag: '硬派全山・穩定耐操', desc: '以強化邊牆技術（Slimewalls）減震聞名，代表作 Warpig 短寬板在雪道巡航與粉雪中都擁有驚人的操控樂趣。' },
                 { name: 'Jones（美國）', tag: '大山粉雪之王・環保先鋒', desc: '由傳奇大山滑手 Jeremy Jones 創立，專攻全山與野雪粉雪板（如 Flagship、Frontier），在日本粉雪聖地能見度極高。' },
                 { name: 'Lib Tech（美國）', tag: '波浪鋼邊・冰面抓地黑科技', desc: '美國手工製造，獨家 Magne-Traction 波浪狀鋸齒鋼邊像麵包刀一樣能死死咬住結冰硬雪面，經典作 Skate Banana 更是反拱板代表。' }
             ],
             ski: [
-                { name: 'Salomon（法國）', tag: '雙板全能霸主・岩原租借主力', desc: '從新手教學板、雪道刻滑板到 QST 自由式粉雪系列一應俱全，腳感親切容易駕馭，對初次接觸雙板的夥伴最友善。' },
+                { name: 'Salomon（法國）', tag: '雙板全能霸主・新手友善', desc: '從新手教學板、雪道刻滑板到 QST 自由式粉雪系列一應俱全，腳感親切容易駕馭，對初次接觸雙板的夥伴最友善。' },
                 { name: 'Atomic（奧地利）', tag: '競速血統・全山 Bent 系列', desc: '世界盃高山滑雪常勝軍，除了精準的 Redster 競技雪道板外，彩繪風格的 Bent Chetler 系列更是全球人氣最高的粉雪全山板。' },
                 { name: 'Völkl（德國）', tag: '德國工藝・高速穩定精準', desc: '以極致紮實的木芯結構與切雪穩定度著稱，Mantra 系列被無數外媒評為「全山雙板教科書」，滑行回饋感極為清晰。' },
                 { name: 'Faction（瑞士）', tag: '自由式與全山創意代表', desc: '起源於瑞士 Verbier，兼具輕量化與強力回彈，Prodigy 與 Mana 系列在年輕滑手與雙板公園玩家之間人氣極高。' },
@@ -1713,7 +1541,6 @@
             const now = new Date().getTime();
             const diff = targetTime - now;
 
-            const displayEl = document.getElementById('countdownDisplay');
             const msgEl = document.getElementById('countdownMsg');
 
             if (diff <= 0) {
@@ -1753,7 +1580,6 @@
                 svg: `<svg viewBox="0 0 220 140" class="w-full h-32 mx-auto">
                         <rect x="35" y="12" width="12" height="114" rx="4" fill="#94a3b8"/>
                         <line x1="25" y1="126" x2="195" y2="126" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
-                        <!-- 人物靠牆坐姿 -->
                         <circle cx="62" cy="30" r="11" fill="#0c4a6e"/>
                         <line x1="56" y1="43" x2="56" y2="82" stroke="#0c4a6e" stroke-width="8" stroke-linecap="round"/>
                         <line x1="56" y1="82" x2="108" y2="82" stroke="#f97316" stroke-width="8" stroke-linecap="round"/>
@@ -1774,7 +1600,6 @@
                 videoUrl: 'https://www.youtube.com/results?search_query=棒式+核心訓練+正確姿勢',
                 svg: `<svg viewBox="0 0 220 140" class="w-full h-32 mx-auto">
                         <line x1="20" y1="115" x2="200" y2="115" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
-                        <!-- 人物棒式 -->
                         <circle cx="42" cy="76" r="10" fill="#0c4a6e"/>
                         <line x1="52" y1="80" x2="175" y2="106" stroke="#f97316" stroke-width="8" stroke-linecap="round"/>
                         <polyline points="62,82 62,110 82,110" fill="none" stroke="#0c4a6e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1794,10 +1619,8 @@
                 videoUrl: 'https://www.youtube.com/results?search_query=側向滑冰跳+Skater+Jumps+教學',
                 svg: `<svg viewBox="0 0 220 140" class="w-full h-32 mx-auto">
                         <line x1="20" y1="122" x2="200" y2="122" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
-                        <!-- 橫向跳躍軌跡 -->
                         <path d="M 65,42 Q 110,20 155,42" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4,3"/>
                         <polygon points="155,42 148,36 150,45" fill="#f59e0b"/>
-                        <!-- 人物單腳落地姿 -->
                         <circle cx="155" cy="54" r="10" fill="#0c4a6e"/>
                         <line x1="152" y1="65" x2="145" y2="92" stroke="#0c4a6e" stroke-width="7" stroke-linecap="round"/>
                         <polyline points="145,92 155,105 148,120" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1817,7 +1640,6 @@
                 videoUrl: 'https://www.youtube.com/results?search_query=鳥狗式+核心訓練+教學',
                 svg: `<svg viewBox="0 0 220 140" class="w-full h-32 mx-auto">
                         <line x1="20" y1="120" x2="200" y2="120" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
-                        <!-- 鳥狗式對側伸展 -->
                         <circle cx="75" cy="64" r="9" fill="#0c4a6e"/>
                         <line x1="32" y1="68" x2="188" y2="68" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
                         <line x1="82" y1="70" x2="82" y2="116" stroke="#0c4a6e" stroke-width="6" stroke-linecap="round"/>
@@ -1899,14 +1721,13 @@
             timerTotalSeconds = seconds;
             timerRemaining = seconds;
 
-            // 更新按鈕樣式
             const btns = { 30: 'btnPreset30', 45: 'btnPreset45', 15: 'btnPreset15' };
             Object.entries(btns).forEach(([sec, btnId]) => {
                 const el = document.getElementById(btnId);
                 if (Number(sec) === seconds) {
-                    el.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-900 text-white transition';
+                    el.className = 'py-1.5 rounded-xl text-xs font-bold bg-sky-900 text-white transition';
                 } else {
-                    el.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-sky-50 transition';
+                    el.className = 'py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-sky-50 transition';
                 }
             });
 
@@ -1914,11 +1735,11 @@
             const ring = document.getElementById('timerProgressRing');
             if (mode === 'rest') {
                 badge.textContent = '休息模式';
-                badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
                 ring.setAttribute('stroke', '#10b981');
             } else {
                 badge.textContent = '運動模式';
-                badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
                 ring.setAttribute('stroke', '#f97316');
             }
 
@@ -1979,7 +1800,6 @@
             document.getElementById('timerProgressRing').style.strokeDashoffset = offset;
         }
 
-        // 使用 Web Audio API 發出輕柔提示音（無外部音效檔依賴）
         function playBeep() {
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1994,12 +1814,9 @@
                 gain.connect(ctx.destination);
                 osc.start();
                 osc.stop(ctx.currentTime + 0.4);
-            } catch (e) {
-                // 瀏覽器若阻擋自動播放則靜默忽略
-            }
+            } catch (e) {}
         }
 
-        // 每週 7 天打卡邏輯
         function getCheckins() {
             try {
                 return JSON.parse(localStorage.getItem('iwappara_checkins')) || [false, false, false, false, false, false, false];
@@ -2047,7 +1864,6 @@
             const outerEl = document.getElementById('layerOuter');
             const accEl = document.getElementById('layerAcc');
 
-            // 底層核心原則（全溫度皆適用，特別強調）
             baseEl.innerHTML = `<strong>聚酯纖維或美麗諾羊毛排汗衣褲</strong>。<br><span class="text-rose-700 font-bold">⚠️ 嚴禁穿純棉或一般發熱衣！</span>滑雪非常容易流汗，棉質與發熱衣吸汗不乾，坐纜車吹風會瞬間失溫。`;
 
             if (temp >= -1) {
@@ -2073,7 +1889,6 @@
 
         tempSlider.addEventListener('input', (e) => updateLayering(Number(e.target.value)));
 
-        // 行李清單資料
         const packingData = [
             {
                 category: '個人必帶貼身裝備（無法租借）',
@@ -2164,7 +1979,6 @@
             document.getElementById('packingProgressBar').style.width = `${pct}%`;
         }
 
-        // 重置彈窗控制
         function openResetModal() {
             const modal = document.getElementById('resetModal');
             modal.classList.remove('hidden');
@@ -2545,13 +2359,282 @@
         }
 
         /* ==========================================
+           5. 越後湯澤周邊美食介紹 (Echigo-Yuzawa Food Guide)
+           ========================================== */
+        const yuzawaFoodData = [
+            // 拉麵・沾麵 (ramen)
+            {
+                name: '越後維新 湯澤本店',
+                category: 'ramen',
+                catLabel: '🍜 拉麵・沾麵',
+                rating: '4.1',
+                reviews: '2.2K',
+                distance: '🚶 西口步行約 10 分鐘',
+                hours: '11:00–21:00',
+                dish: '以新潟越光米米粉製作的 Q 彈沾麵（つけ麺）、新潟濃厚拉麵、辛味噌拉麵。',
+                mapQuery: '越後維新 湯沢本店 越後湯沢'
+            },
+            {
+                name: 'Ramen shop 湯澤站前店 (ラーメンショップ 湯沢駅前店)',
+                category: 'ramen',
+                catLabel: '🍜 拉麵・沾麵',
+                rating: '4.0',
+                reviews: '380',
+                distance: '🚶 東口步行約 3 分鐘',
+                hours: '11:00–13:30（週四公休）',
+                dish: '在地人與雪客最愛的經典蔥花醬油豚骨拉麵，平價大碗。',
+                mapQuery: 'ラーメンショップ 湯沢駅前店 越後湯沢'
+            },
+            // 咖哩・豬排 (curry)
+            {
+                name: '人參亭 (Ninjintei / にんじん亭)',
+                category: 'curry',
+                catLabel: '🍛 咖哩・豬排',
+                rating: '4.2',
+                reviews: '1.1K',
+                distance: '🚶 西口步行約 7 分鐘',
+                hours: '11:30–20:30',
+                dish: '越後湯澤超人氣排隊名店，必點厚切越後黃金豬排咖哩飯（カツカレー）與炸豬排定食。',
+                mapQuery: 'にんじん亭 越後湯沢'
+            },
+            {
+                name: 'ベルニナ（食堂兼民宿）',
+                category: 'curry',
+                catLabel: '🍛 咖哩・豬排',
+                rating: '4.9',
+                reviews: '20',
+                distance: '🚶 步行約 10 分鐘',
+                hours: '11:00–15:00（週三公休）',
+                dish: '溫馨家庭式食堂，手作咖哩飯與熱騰騰定食深受滑雪客好評。',
+                mapQuery: 'ベルニナ 越後湯沢'
+            },
+            // 燒肉 (yakiniku)
+            {
+                name: '燒肉 榮屋 (Yakiniku Sakaeya / 焼肉さかえや)',
+                category: 'yakiniku',
+                catLabel: '🥩 燒肉',
+                rating: '4.2',
+                reviews: '336',
+                distance: '🚶 西口步行約 5 分鐘',
+                hours: '17:00–22:00（週二公休）',
+                dish: '滑雪後補肉首選！高 CP 值日本國產牛與和牛燒肉、內臟拼盤，配越光米白飯絕配。',
+                mapQuery: '焼肉さかえや 越後湯沢'
+            },
+            {
+                name: '大幸園 (Taikōen / 焼肉 大幸園)',
+                category: 'yakiniku',
+                catLabel: '🥩 燒肉',
+                rating: '4.4',
+                reviews: '96',
+                distance: '🚶 西口步行約 6 分鐘',
+                hours: '17:00–22:00（週四 18:30 起，週一公休）',
+                dish: '在地老字號高評價燒肉，厚切牛舌與上等牛五花軟嫩多汁，建議提前訂位。',
+                mapQuery: '焼肉 大幸園 越後湯沢'
+            },
+            // 居酒屋 (izakaya)
+            {
+                name: '海鮮道樂 魚屋 (Kaisen Douraku Totoya)',
+                category: 'izakaya',
+                catLabel: '🍶 居酒屋',
+                rating: '4.4',
+                reviews: '128',
+                distance: '🚶 西口步行約 5 分鐘',
+                hours: '17:00–23:00（週一公休）',
+                dish: '日本海直送新鮮生魚片、季節烤魚與新潟地酒，氣氛熱鬧溫馨。',
+                mapQuery: '海鮮道楽 ととや 越後湯沢'
+            },
+            {
+                name: '湯澤釜藏 (越後湯沢 釜蔵)',
+                category: 'izakaya',
+                catLabel: '🍶 居酒屋',
+                rating: '4.1',
+                reviews: '490',
+                distance: '🚶 西口步行約 2 分鐘',
+                hours: '平日 17:00–21:30、週末加開 11:30–13:30',
+                dish: '古民家風格居酒屋，必吃現煮「南魚沼越光米釜飯」與新潟鄉土料理。',
+                mapQuery: '越後湯沢 釜蔵'
+            },
+            {
+                name: '居酒屋 ゆた 越後湯澤本店',
+                category: 'izakaya',
+                catLabel: '🍶 居酒屋',
+                rating: '4.0',
+                reviews: '152',
+                distance: '🚶 西口步行約 4 分鐘',
+                hours: '17:00–00:00（週三公休）',
+                dish: '輕鬆自在的在地小酒館，手工飯糰、串燒與海鮮下酒菜營業至深夜。',
+                mapQuery: '居酒屋 ゆた 越後湯沢'
+            },
+            {
+                name: 'Izakaya Maruchin (居酒屋 まるちん)',
+                category: 'izakaya',
+                catLabel: '🍶 居酒屋',
+                rating: '4.2',
+                reviews: '89',
+                distance: '🚶 西口步行約 4 分鐘',
+                hours: '17:30–00:00（週一公休）',
+                dish: '溫泉街人氣居酒屋，炭烤串燒、暖心關東煮與多款新潟清酒。',
+                mapQuery: '居酒屋 まるちん 越後湯沢'
+            },
+            {
+                name: 'Kojimaya (小島屋)',
+                category: 'izakaya',
+                catLabel: '🍶 居酒屋',
+                rating: '4.6',
+                reviews: '113',
+                distance: '🚶 西口步行約 5 分鐘',
+                hours: '18:00–23:00',
+                dish: '高評價質感居酒屋，料理精緻用心、老闆親切，適合滑雪後小酌。',
+                mapQuery: '小島屋 居酒屋 越後湯沢'
+            },
+            {
+                name: 'Taruppe (たるっぺ)',
+                category: 'izakaya',
+                catLabel: '🍶 居酒屋',
+                rating: '4.7',
+                reviews: '144',
+                distance: '🚌 公車約 10 分鐘（或步行約 25 分鐘）',
+                hours: '17:30–22:00（週日、週一公休）',
+                dish: '隱藏版超高分名店，炭烤料理與嚴選新潟地酒深受熟客推崇。',
+                mapQuery: 'たるっぺ 湯沢町'
+            },
+            // 甜點・咖啡 (dessert)
+            {
+                name: 'Pâtisserie SPHÈRE',
+                category: 'dessert',
+                catLabel: '🍰 甜點・咖啡',
+                rating: '4.5',
+                reviews: '376',
+                distance: '🚶 西口步行約 10 分鐘',
+                hours: '10:00–18:30（週三公休）',
+                dish: '越後湯澤人氣法式甜點店，季節水果塔、蒙布朗與精緻法式蛋糕必吃。',
+                mapQuery: 'Pâtisserie SPHÈRE 越後湯沢'
+            },
+            {
+                name: '溫泉咖啡水屋 (温泉珈琲 水屋)',
+                category: 'dessert',
+                catLabel: '🍰 甜點・咖啡',
+                rating: '4.2',
+                reviews: '356',
+                distance: '🚶 西口正對面（步行 1 分鐘）',
+                hours: '09:00–18:00',
+                dish: '溫泉水沖煮特色咖啡，必點「湯澤るうろ」溫泉咖啡瑞士捲與手作布丁。',
+                mapQuery: '温泉珈琲 水屋 越後湯沢'
+            },
+            {
+                name: 'Koji Latte (麹らって)',
+                category: 'dessert',
+                catLabel: '🍰 甜點・咖啡',
+                rating: '4.4',
+                reviews: '194',
+                distance: '🚉 越後湯澤站內（CoCoLo 湯澤）',
+                hours: '09:30–19:00',
+                dish: '新潟米麴甘酒拿鐵、酒粕霜淇淋與米麴甜點，候車必喝暖心飲品。',
+                mapQuery: '麹らって CoCoLo湯沢'
+            },
+            {
+                name: 'nMaYa (んまや)',
+                category: 'dessert',
+                catLabel: '🍰 甜點・咖啡',
+                rating: '4.2',
+                reviews: '126',
+                distance: '🚶 西口步行約 1 分鐘',
+                hours: '09:00–18:00（週三公休）',
+                dish: '車站正對面日式點心與伴手禮，溫泉饅頭、季節和菓子與咖啡輕食。',
+                mapQuery: 'んまや 越後湯沢'
+            },
+            // 越後必吃經典 (classic)
+            {
+                name: '中野屋 湯澤本店',
+                category: 'classic',
+                catLabel: '🍙 越後必吃經典',
+                rating: '4.3',
+                reviews: '2.2K',
+                distance: '🚶 東口步行約 2 分鐘',
+                hours: '11:00–19:00（週四公休）',
+                dish: '新潟必吃名物「海藻片木蕎麥麵（へぎそば）」與酥脆舞菇天婦羅。',
+                mapQuery: '中野屋 湯沢本店 越後湯沢'
+            },
+            {
+                name: '茶屋森瀧 (Chaya Moritaki)',
+                category: 'classic',
+                catLabel: '🍙 越後必吃經典',
+                rating: '4.4',
+                reviews: '624',
+                distance: '🚶 西口步行約 6 分鐘',
+                hours: '11:30–13:30、17:00–20:30（週三公休）',
+                dish: '暖呼呼鍋燒烏龍麵（うどんすき）與各式炸豬排定食，下雪天吃超療癒。',
+                mapQuery: '茶屋森滝 越後湯沢'
+            },
+            {
+                name: '爆彈飯糰 雪ん洞 (巨大飯糰專賣店 越後湯澤車站店)',
+                category: 'classic',
+                catLabel: '🍙 越後必吃經典',
+                rating: '4.3',
+                reviews: '365',
+                distance: '🚉 越後湯澤站內（CoCoLo 湯澤）',
+                hours: '09:30–19:00',
+                dish: '整整一合（約兩碗飯）南魚沼越光米捏成的超巨大「爆彈飯糰」，滑雪前後能量補給首選！',
+                mapQuery: '爆弾おにぎり家 雪ん洞 越後湯沢'
+            }
+        ];
+
+        let activeFoodCategory = 'all';
+
+        function filterFood(cat) {
+            activeFoodCategory = cat;
+            document.querySelectorAll('.food-filter-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'food-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-900 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'food-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition';
+                }
+            });
+            renderFoodCards();
+        }
+
+        function renderFoodCards() {
+            const list = activeFoodCategory === 'all'
+                ? yuzawaFoodData
+                : yuzawaFoodData.filter(item => item.category === activeFoodCategory);
+
+            document.getElementById('foodCountBadge').textContent = `⭐ 顯示 ${list.length} / ${yuzawaFoodData.length} 間高分名店`;
+
+            document.getElementById('foodCardsGrid').innerHTML = list.map(f => {
+                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.mapQuery)}`;
+                return `
+                    <div class="bg-white rounded-3xl p-5 border border-sky-100 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-900 border border-sky-100 text-[11px] font-bold">${f.catLabel}</span>
+                                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black tabular-nums">⭐ ${f.rating} (${f.reviews})</span>
+                            </div>
+                            <h3 class="font-black text-sky-950 text-base leading-snug mb-2">${f.name}</h3>
+                            <div class="space-y-1 text-xs text-slate-500 font-medium mb-3">
+                                <div>${f.distance}</div>
+                                <div>🕒 ${f.hours}</div>
+                            </div>
+                            <div class="bg-slate-50/90 rounded-2xl p-3 border border-slate-100 text-xs text-slate-700 leading-relaxed mb-4">
+                                <span class="font-black text-sky-900">推薦必點：</span>${f.dish}
+                            </div>
+                        </div>
+                        <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer"
+                            class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-sky-900 hover:bg-sky-800 active:scale-[0.98] text-white text-xs font-bold shadow-sm transition">
+                            <span>📍 Google 地圖查看</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* ==========================================
            頁面初始化
            ========================================== */
         window.addEventListener('DOMContentLoaded', () => {
             initCountdown();
             setTransferGroup('A');
             filterCourses('all');
-            calculateRental();
             selectProfile('camber');
             selectSkillLevel('beginner');
             setBrandCategory('snowboard');
@@ -2563,6 +2646,7 @@
             renderPackingList();
             selectTodayNews();
             renderQuiz();
+            filterFood('all');
         });
     </script>
 </body>
