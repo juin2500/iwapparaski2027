@@ -35,25 +35,6 @@
     </script>
 
     <style>
-        /* 自訂 3D 翻牌卡片動畫樣式 */
-        .perspective-1000 {
-            perspective: 1000px;
-        }
-        .transform-style-3d {
-            transform-style: preserve-3d;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .backface-hidden {
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-        }
-        .rotate-y-180 {
-            transform: rotateY(180deg);
-        }
-        .flipped .transform-style-3d {
-            transform: rotateY(180deg);
-        }
-
         /* 隱藏橫向捲動條但保留滑動功能（手機導覽列用） */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -103,24 +84,26 @@
                 <!-- 桌面版導覽 -->
                 <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-slate-600">
                     <a href="#hero" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">倒數</a>
+                    <a href="#transport" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">航班轉乘</a>
                     <a href="#map" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">雪道地圖</a>
-                    <a href="#rental" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">裝備租借</a>
+                    <a href="#rental" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:bg-sky-50 hover:text-sky-700 transition">裝備租借</a>
+                    <a href="#gear-guide" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">板型品牌</a>
                     <a href="#fitness" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">體能特訓</a>
                     <a href="#gear" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">穿搭行李</a>
-                    <a href="#weather" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">天氣</a>
-                    <a href="#transport" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">交通</a>
+                    <a href="#industry-news" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">產業小知識</a>
                     <a href="#quiz" class="px-3 py-2 rounded-lg bg-amber-500 text-white hover:bg-amber-600 transition ml-1">隨堂考</a>
                 </nav>
             </div>
             <!-- 手機版快速切換標籤列 -->
             <nav class="flex md:hidden items-center gap-2 pb-2.5 overflow-x-auto no-scrollbar text-xs font-bold">
                 <a href="#hero" class="shrink-0 px-3 py-1.5 rounded-full bg-sky-100 text-sky-900">🏔️ 倒數</a>
+                <a href="#transport" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">✈️ 航班轉乘</a>
                 <a href="#map" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">🗺️ 雪道地圖</a>
                 <a href="#rental" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">🎿 租借試算</a>
+                <a href="#gear-guide" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">🏂 板型品牌</a>
                 <a href="#fitness" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">💪 體能</a>
                 <a href="#gear" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">🧥 穿搭行李</a>
-                <a href="#weather" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">❄️ 天氣</a>
-                <a href="#transport" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">🚄 交通</a>
+                <a href="#industry-news" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">📰 產業知識</a>
                 <a href="#quiz" class="shrink-0 px-3 py-1.5 rounded-full bg-amber-100 text-amber-900">📝 隨堂考</a>
             </nav>
         </div>
@@ -155,7 +138,7 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                             <div class="flex items-center gap-2">
                                 <span class="text-xl">⏳</span>
-                                <h2 class="font-bold text-base sm:text-lg">距離出發滑雪還有</h2>
+                                <h2 class="font-bold text-base sm:text-lg">距離 2027/01/23 出發滑雪還有</h2>
                             </div>
                             <div class="flex items-center gap-2 text-xs sm:text-sm bg-sky-950/40 px-3 py-1.5 rounded-xl border border-white/15">
                                 <label for="tripDateInput" class="text-sky-200 whitespace-nowrap">出發日期：</label>
@@ -208,6 +191,153 @@
                     <p class="text-slate-600 text-sm leading-relaxed">
                         滑累了直接衝山腰名店 <strong>La Locanda del Pittore</strong>，現烤柴燒披薩與熱湯是岩原最棒的能量補給！
                     </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             區塊 2：第一天航班與 NRT → 越後湯澤轉乘試算器
+             ========================================== -->
+        <section id="transport" class="scroll-mt-28 space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-sky-900 text-white flex items-center justify-center text-xl shadow">✈️</span>
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-sky-950">Day 1 航班資訊 & NRT → 越後湯澤轉乘計算</h2>
+                    <p class="text-slate-500 text-xs sm:text-sm">2027/01/23 (六) 分批抵達成田機場，首日直衝越後湯澤站前哨作戰！</p>
+                </div>
+            </div>
+
+            <!-- 航班分組情報卡 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- 珠妙 -->
+                <div class="bg-white rounded-3xl p-5 border-2 border-sky-200 shadow-sm relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-black">
+                            🧳 珠妙（先遣組）
+                        </span>
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+                            時間充裕・可先探路
+                        </span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-2 mb-2">
+                        <div class="text-lg sm:text-xl font-black text-sky-950">台灣虎航 IT202</div>
+                        <div class="text-sm font-black text-sky-700">2027/01/23 (六)</div>
+                    </div>
+                    <div class="bg-sky-50/80 rounded-2xl p-3.5 border border-sky-100 flex items-center justify-between">
+                        <div>
+                            <div class="text-[11px] text-slate-500 font-bold">抵達機場與航廈</div>
+                            <div class="text-sm font-black text-slate-800">成田機場 NRT 第二航廈 (T2)</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[11px] text-slate-500 font-bold">表定抵達 (JST)</div>
+                            <div class="text-2xl font-black text-sky-900 tabular-nums">17:30</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                        💡 <strong>先遣任務：</strong>入境時間最寬裕，建議先在機場或上野站購買好晚餐便當，抵達越後湯澤後可先確認飯店 Check-in 與租借店位置。
+                    </p>
+                </div>
+
+                <!-- 皓哥、于豐 -->
+                <div class="bg-white rounded-3xl p-5 border-2 border-amber-200 shadow-sm relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black">
+                            🧳 皓哥、于豐（晚班衝刺組）
+                        </span>
+                        <span class="text-xs font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">
+                            ⚡ 關鍵末班車銜接
+                        </span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-2 mb-2">
+                        <div class="text-lg sm:text-xl font-black text-sky-950">晚班抵日航班</div>
+                        <div class="text-sm font-black text-amber-700">2027/01/23 (六)</div>
+                    </div>
+                    <div class="bg-amber-50/70 rounded-2xl p-3.5 border border-amber-100 flex items-center justify-between">
+                        <div>
+                            <div class="text-[11px] text-slate-500 font-bold">抵達機場</div>
+                            <div class="text-sm font-black text-slate-800">東京成田機場 NRT</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[11px] text-slate-500 font-bold">表定抵達 (JST)</div>
+                            <div class="text-2xl font-black text-amber-900 tabular-nums">19:00</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                        ⚠️ <strong>時間關鍵：</strong>上越新幹線往越後湯澤末班車（Toki 347）<strong>21:26 從上野發車</strong>，必須在 <strong>20:34 前</strong>搭上 Skyliner 才能當晚抵達！
+                    </p>
+                </div>
+            </div>
+
+            <!-- 互動式 NRT → 越後湯澤轉乘時間試算器 -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 border border-sky-100 shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Transfer Calculator</span>
+                        <h3 class="text-lg sm:text-xl font-black text-sky-950">🧮 NRT → 越後湯澤 即時轉乘時間試算器</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">選擇搭乘組別與預估出關領行李時間，自動計算最佳 Skyliner 與上越新幹線班次</p>
+                    </div>
+
+                    <!-- 組別切換按鈕 -->
+                    <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-2xl self-start lg:self-auto">
+                        <button type="button" onclick="setTransferGroup('A')" id="btnGroupA"
+                            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-sky-900 text-white shadow transition">
+                            珠妙 (17:30 抵)
+                        </button>
+                        <button type="button" onclick="setTransferGroup('BC')" id="btnGroupBC"
+                            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black text-slate-600 hover:text-sky-900 transition">
+                            皓哥、于豐 (19:00 抵)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 出關時間選擇器 -->
+                <div class="my-5 bg-sky-50/70 rounded-2xl p-4 border border-sky-100">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <label class="text-xs sm:text-sm font-bold text-sky-950">
+                            🛂 預估「下機 → 入境審查 → 領托運行李 → 走到 Skyliner 月台」耗時：
+                        </label>
+                        <span id="customsExitTimeBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-sky-900 text-white text-xs font-black self-start sm:self-auto">
+                            預計 18:15 抵達 Skyliner 月台
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="customsDurationBtns">
+                        <button type="button" onclick="setCustomsMins(30)" data-mins="30" class="customs-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-sky-400 transition">
+                            ⚡ 30 分鐘（神速無託運）
+                        </button>
+                        <button type="button" onclick="setCustomsMins(45)" data-mins="45" class="customs-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-600 shadow-sm transition">
+                            👌 45 分鐘（一般順暢）
+                        </button>
+                        <button type="button" onclick="setCustomsMins(60)" data-mins="60" class="customs-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-sky-400 transition">
+                            🧳 60 分鐘（週末排隊）
+                        </button>
+                        <button type="button" onclick="setCustomsMins(90)" data-mins="90" class="customs-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-sky-400 transition">
+                            🐢 90 分鐘（班機延誤/大排長龍）
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 動態計算結果看板 -->
+                <div id="transferResultArea">
+                    <!-- 由 JS 動態渲染時間軸與狀態警示 -->
+                </div>
+
+                <!-- 為什麼選 Skyliner + 上野轉乘（路線比較表） -->
+                <div class="mt-6 pt-5 border-t border-slate-100">
+                    <h4 class="font-black text-sky-950 text-sm mb-3">🏆 為什麼晚班機必選「京成 Skyliner ＋ 上野轉乘」？</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <div class="rounded-2xl p-4 bg-emerald-50/70 border border-emerald-200">
+                            <div class="font-black text-emerald-900 mb-1">✅ 推薦：Skyliner → 京成上野 → JR 上野站（全程約 2 小時 15 分）</div>
+                            <p class="text-emerald-950/80 leading-relaxed">
+                                成田到京成上野僅 <strong>41 分鐘</strong>，出站步行到 JR 上野站新幹線閘口僅需 <strong>6 分鐘</strong>、動線單純不易迷路；且新幹線從東京發車後會停靠上野，能多爭取 6 分鐘緩衝！
+                            </p>
+                        </div>
+                        <div class="rounded-2xl p-4 bg-slate-50 border border-slate-200">
+                            <div class="font-black text-slate-700 mb-1">❌ 不建議：N'EX 成田特快 → JR 東京站轉乘</div>
+                            <p class="text-slate-600 leading-relaxed">
+                                N'EX 到東京站需約 60 分鐘，且 N'EX 月台位於東京站地下 5 樓，拖著大行李箱轉乘至地上新幹線月台光走路與找電梯就要 <strong>15–20 分鐘</strong>，晚班機極易錯過末班車。
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -513,59 +643,150 @@
         </section>
 
         <!-- ==========================================
-             區塊 2：雪前體能特訓計時器 (Fitness & Core Timer)
+             新增區塊 C：滑雪板品牌與版型全解析 (Brands & Board Profiles)
+             ========================================== -->
+        <section id="gear-guide" class="scroll-mt-28 space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-sky-900 text-white flex items-center justify-center text-xl shadow">🏂</span>
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-sky-950">滑雪板品牌圖鑑 & 版型弧度全解析</h2>
+                    <p class="text-slate-500 text-xs sm:text-sm">看懂 Camber、Rocker 到底差在哪，並了解從新手到高手的進階選板邏輯！</p>
+                </div>
+            </div>
+
+            <!-- 1. 互動式雪板側面弧度（Profile）模擬器 -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 border border-sky-100 shadow-sm">
+                <div class="mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Board Profile Visualizer</span>
+                    <h3 class="text-lg font-black text-sky-950">📐 互動式板型側面弧度模擬器（點擊切換 5 種主流版型）</h3>
+                </div>
+
+                <!-- 5 種 Profile 按鈕 -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5" id="profileTabsContainer">
+                    <!-- 由 JS 生成 -->
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- 左側：SVG 側面弧度與雪面接觸點示意圖 -->
+                    <div class="lg:col-span-6 bg-gradient-to-b from-sky-50 to-slate-50 rounded-2xl p-4 border border-sky-100">
+                        <div id="profileSvgContainer" class="w-full">
+                            <!-- 由 JS 動態渲染 SVG -->
+                        </div>
+                        <div class="flex items-center justify-center gap-4 text-[11px] font-bold text-slate-500 mt-2">
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> 雪面接觸點 (Contact Points)</span>
+                            <span class="flex items-center gap-1"><span class="w-4 h-1 bg-sky-900 inline-block rounded"></span> 板身弧度</span>
+                        </div>
+                    </div>
+
+                    <!-- 右側：4 項性能量表與白話腳感解析 -->
+                    <div class="lg:col-span-6 space-y-4" id="profileDetailContainer">
+                        <!-- 由 JS 動態渲染 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 新手 → 中階 → 高手 選板進階路線圖 -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 border border-sky-100 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h3 class="text-lg font-black text-sky-950">📈 新手 → 中階 → 高手 選板進階指南</h3>
+                        <p class="text-xs text-slate-500">不同階段該挑什麼硬度（Flex）、版型（Shape）與弧度？</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl self-start sm:self-auto" id="skillLevelTabs">
+                        <button type="button" onclick="selectSkillLevel('beginner')" data-lv="beginner" class="skill-tab-btn px-3 py-1.5 rounded-lg text-xs font-black bg-sky-900 text-white shadow-sm transition">Lv.1 初學新手</button>
+                        <button type="button" onclick="selectSkillLevel('intermediate')" data-lv="intermediate" class="skill-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-sky-900 transition">Lv.2 中階進階</button>
+                        <button type="button" onclick="selectSkillLevel('advanced')" data-lv="advanced" class="skill-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-sky-900 transition">Lv.3 高手分流</button>
+                    </div>
+                </div>
+
+                <div id="skillLevelContent">
+                    <!-- 由 JS 動態渲染 -->
+                </div>
+            </div>
+
+            <!-- 3. 市面主流品牌圖鑑（單板 Snowboard / 雙板 Ski 切換） -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 border border-sky-100 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h3 class="text-lg font-black text-sky-950">🏷️ 雪場常見主流品牌圖鑑</h3>
+                        <p class="text-xs text-slate-500">在雪場租借店或雪具街最常看到的代表性品牌特色</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-sky-50 p-1 rounded-xl border border-sky-100 self-start sm:self-auto">
+                        <button type="button" onclick="setBrandCategory('snowboard')" id="btnBrandSb" class="px-3.5 py-1.5 rounded-lg text-xs font-black bg-sky-900 text-white shadow-sm transition">🏂 單板 Snowboard</button>
+                        <button type="button" onclick="setBrandCategory('ski')" id="btnBrandSki" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-sky-900 hover:bg-white transition">⛷️ 雙板 Ski</button>
+                    </div>
+                </div>
+
+                <div id="brandCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- 由 JS 動態渲染 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             區塊 3：雪前體能特訓計時器（含動作姿勢圖 & 教學影片）
              ========================================== -->
         <section id="fitness" class="scroll-mt-28">
             <div class="flex items-center gap-3 mb-5">
                 <span class="w-10 h-10 rounded-xl bg-sky-900 text-white flex items-center justify-center text-xl shadow">💪</span>
                 <div>
-                    <h2 class="text-xl sm:text-2xl font-black text-sky-950">雪前體能特訓計時器</h2>
-                    <p class="text-slate-500 text-xs sm:text-sm">每天花 5 分鐘練下肢與核心，上雪道才不會第一天就鐵腿！</p>
+                    <h2 class="text-xl sm:text-2xl font-black text-sky-950">雪前體能特訓計時器（含動作分解圖 & 教學影片）</h2>
+                    <p class="text-slate-500 text-xs sm:text-sm">點選左側動作查看發力部位示意圖與教學影片，每天花 5 分鐘練下肢與核心！</p>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- 左側：4 個動作卡片 -->
-                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3" id="exerciseList">
+                <!-- 左側：4 個動作卡片（含迷你姿勢圖示） -->
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3" id="exerciseList">
                     <!-- 由 JS 動態生成 4 個動作卡片 -->
                 </div>
 
-                <!-- 右側：互動倒數計時器 -->
-                <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-sky-100 shadow-sm flex flex-col items-center justify-between">
-                    <div class="w-full flex items-center justify-between mb-2">
-                        <span id="timerExerciseName" class="font-bold text-sky-900 text-base">深蹲 (Squat)</span>
-                        <span id="timerModeBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">運動模式</span>
+                <!-- 右側：選中動作姿勢詳解 + 互動倒數計時器 -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-6 border border-sky-100 shadow-sm flex flex-col justify-between space-y-5">
+                    <!-- 動作姿勢分解圖與教學影片連結卡 -->
+                    <div id="exerciseVisualCard" class="bg-sky-50/70 rounded-2xl p-4 border border-sky-100">
+                        <!-- 由 JS 動態渲染姿勢 SVG、發力重點、常見錯誤與 YouTube 教學連結 -->
                     </div>
 
-                    <!-- 圓形進度條 -->
-                    <div class="relative w-44 h-44 my-3 flex items-center justify-center">
-                        <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
-                            <circle cx="60" cy="60" r="52" fill="none" stroke="#e0f2fe" stroke-width="10"></circle>
-                            <circle id="timerProgressRing" cx="60" cy="60" r="52" fill="none" stroke="#f97316" stroke-width="10"
-                                stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0"
-                                class="transition-all duration-300"></circle>
-                        </svg>
-                        <div class="absolute inset-0 flex flex-col items-center justify-center">
-                            <span id="timerDisplay" class="text-4xl font-black text-sky-950 tabular-nums">00:30</span>
-                            <span id="timerStatusText" class="text-xs text-slate-400 font-medium mt-1">準備開始</span>
+                    <!-- 倒數計時器控制區 -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-slate-100">
+                        <!-- 圓形進度條 -->
+                        <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+                            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="52" fill="none" stroke="#e0f2fe" stroke-width="10"></circle>
+                                <circle id="timerProgressRing" cx="60" cy="60" r="52" fill="none" stroke="#f97316" stroke-width="10"
+                                    stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0"
+                                    class="transition-all duration-300"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span id="timerDisplay" class="text-3xl font-black text-sky-950 tabular-nums">00:30</span>
+                                <span id="timerStatusText" class="text-[11px] text-slate-400 font-medium mt-0.5">準備開始</span>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- 秒數模式切換 -->
-                    <div class="flex items-center gap-2 mb-4 w-full justify-center">
-                        <button onclick="setTimerPreset(30, 'work')" id="btnPreset30" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-900 text-white transition">運動 30 秒</button>
-                        <button onclick="setTimerPreset(45, 'work')" id="btnPreset45" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-sky-50 transition">進階 45 秒</button>
-                        <button onclick="setTimerPreset(15, 'rest')" id="btnPreset15" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-sky-50 transition">休息 15 秒</button>
-                    </div>
+                        <div class="w-full space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span id="timerExerciseName" class="font-black text-sky-950 text-base">靠牆深蹲 (Wall Sit)</span>
+                                <span id="timerModeBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">運動模式</span>
+                            </div>
 
-                    <!-- 控制按鈕 -->
-                    <div class="grid grid-cols-3 gap-2 w-full">
-                        <button id="btnStartTimer" onclick="startTimer()" class="col-span-2 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-sm shadow transition">
-                            ▶ 開始計時
-                        </button>
-                        <button onclick="resetTimer()" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-sm transition">
-                            ↺ 重設
-                        </button>
+                            <!-- 秒數模式切換 -->
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <button onclick="setTimerPreset(30, 'work')" id="btnPreset30" class="py-1.5 rounded-xl text-xs font-bold bg-sky-900 text-white transition">運動 30s</button>
+                                <button onclick="setTimerPreset(45, 'work')" id="btnPreset45" class="py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-sky-50 transition">進階 45s</button>
+                                <button onclick="setTimerPreset(15, 'rest')" id="btnPreset15" class="py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-sky-50 transition">休息 15s</button>
+                            </div>
+
+                            <!-- 控制按鈕 -->
+                            <div class="grid grid-cols-3 gap-2">
+                                <button id="btnStartTimer" onclick="startTimer()" class="col-span-2 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-sm shadow transition">
+                                    ▶ 開始計時
+                                </button>
+                                <button onclick="resetTimer()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-sm transition">
+                                    ↺ 重設
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -681,237 +902,92 @@
         </section>
 
         <!-- ==========================================
-             區塊 4：雪況與天氣判讀翻牌卡 & 快速傳送門
+             新增區塊 D：每日滑雪產業小知識 (Daily Ski Industry Briefing)
              ========================================== -->
-        <section id="weather" class="scroll-mt-28">
-            <div class="flex items-center gap-3 mb-5">
-                <span class="w-10 h-10 rounded-xl bg-sky-900 text-white flex items-center justify-center text-xl shadow">❄️</span>
-                <div>
-                    <h2 class="text-xl sm:text-2xl font-black text-sky-950">雪況與天氣判讀翻牌卡</h2>
-                    <p class="text-slate-500 text-xs sm:text-sm">點擊卡片翻面，秒懂雪場預報怎麼看！</p>
+        <section id="industry-news" class="scroll-mt-28">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-sky-900 text-white flex items-center justify-center text-xl shadow">📰</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-sky-950">每日滑雪產業小知識</h2>
+                        <p class="text-slate-500 text-xs sm:text-sm">靈感來自 SkiEssentials《Top 5 Fridays》，帶你從雪場經營、氣候科學看懂美日滑雪產業！</p>
+                    </div>
                 </div>
+                <a href="https://www.youtube.com/@SkiEssentials" target="_blank" rel="noopener noreferrer"
+                    class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold transition">
+                    <span>▶️ SkiEssentials 頻道</span>
+                    <span>↗</span>
+                </a>
             </div>
 
-            <!-- 4 張 3D 翻牌學習卡 -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                <!-- 卡片 1 -->
-                <div class="perspective-1000 h-56 cursor-pointer group" onclick="this.classList.toggle('flipped')">
-                    <div class="relative w-full h-full transform-style-3d">
-                        <!-- 正面 -->
-                        <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-sky-800 to-sky-950 text-white rounded-2xl p-5 flex flex-col justify-between shadow-md">
-                            <span class="text-3xl">🌡️</span>
-                            <div>
-                                <div class="text-xs text-sky-300 font-bold mb-1">觀念 01</div>
-                                <h3 class="text-lg font-black leading-snug">山頂 vs. 山腳溫差</h3>
-                            </div>
-                            <div class="text-xs text-amber-300 font-semibold">點擊翻面看解析 ↻</div>
-                        </div>
-                        <!-- 背面 -->
-                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white border-2 border-sky-200 rounded-2xl p-5 flex flex-col justify-between shadow-md">
-                            <div>
-                                <h4 class="font-bold text-sky-900 text-sm mb-2">海拔每升 100m 降約 0.6°C</h4>
-                                <p class="text-xs text-slate-600 leading-relaxed">
-                                    岩原山腰與山頂體感溫差很大，且坐纜車時吹風更冷。寧可採「洋蔥式穿法」方便穿脫，也不要只穿一件超厚衣服。
-                                </p>
-                            </div>
-                            <div class="text-[11px] text-sky-600 font-bold">💡 點擊翻回正面</div>
-                        </div>
-                    </div>
+            <!-- 主題篩選 & 檢視模式切換 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="newsCategoryBar">
+                    <button type="button" onclick="filterIndustryNews('all')" data-cat="all" class="news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-900 text-white shadow-sm transition">全部主題 (10)</button>
+                    <button type="button" onclick="filterIndustryNews('business')" data-cat="business" class="news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">🏢 雪場經營</button>
+                    <button type="button" onclick="filterIndustryNews('climate')" data-cat="climate" class="news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">🌨️ 氣候與雪質</button>
+                    <button type="button" onclick="filterIndustryNews('trends')" data-cat="trends" class="news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">📊 人口與趨勢</button>
+                    <button type="button" onclick="filterIndustryNews('tech')" data-cat="tech" class="news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">⚙️ 裝備科技</button>
                 </div>
 
-                <!-- 卡片 2 -->
-                <div class="perspective-1000 h-56 cursor-pointer group" onclick="this.classList.toggle('flipped')">
-                    <div class="relative w-full h-full transform-style-3d">
-                        <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-cyan-700 to-sky-900 text-white rounded-2xl p-5 flex flex-col justify-between shadow-md">
-                            <span class="text-3xl">💨</span>
-                            <div>
-                                <div class="text-xs text-cyan-200 font-bold mb-1">觀念 02</div>
-                                <h3 class="text-lg font-black leading-snug">風速與纜車停駛</h3>
-                            </div>
-                            <div class="text-xs text-amber-300 font-semibold">點擊翻面看解析 ↻</div>
-                        </div>
-                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white border-2 border-cyan-200 rounded-2xl p-5 flex flex-col justify-between shadow-md">
-                            <div>
-                                <h4 class="font-bold text-sky-900 text-sm mb-2">看預報不只看溫度，更要看風速</h4>
-                                <p class="text-xs text-slate-600 leading-relaxed">
-                                    風速過強時吊椅纜車會減速甚至停開，體感溫度也會驟降。若預報風速超過 10m/s，務必帶好脖圍與高防風手套。
-                                </p>
-                            </div>
-                            <div class="text-[11px] text-sky-600 font-bold">💡 點擊翻回正面</div>
-                        </div>
-                    </div>
+                <button type="button" onclick="toggleNewsViewMode()" id="btnToggleNewsMode"
+                    class="px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-black transition">
+                    📋 切換為「全部列表總覽」
+                </button>
+            </div>
+
+            <!-- 單張每日精選卡片模式 -->
+            <div id="newsSingleCardView" class="bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-56 h-56 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div id="newsSingleCardContent" class="relative z-10">
+                    <!-- 由 JS 動態渲染 -->
                 </div>
 
-                <!-- 卡片 3 -->
-                <div class="perspective-1000 h-56 cursor-pointer group" onclick="this.classList.toggle('flipped')">
-                    <div class="relative w-full h-full transform-style-3d">
-                        <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-blue-800 to-indigo-950 text-white rounded-2xl p-5 flex flex-col justify-between shadow-md">
-                            <span class="text-3xl">❄️</span>
-                            <div>
-                                <div class="text-xs text-blue-200 font-bold mb-1">觀念 03</div>
-                                <h3 class="text-lg font-black leading-snug">雪質：粉雪 / 濕雪 / 冰面</h3>
-                            </div>
-                            <div class="text-xs text-amber-300 font-semibold">點擊翻面看解析 ↻</div>
-                        </div>
-                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white border-2 border-indigo-200 rounded-2xl p-5 flex flex-col justify-between shadow-md">
-                            <div>
-                                <h4 class="font-bold text-sky-900 text-sm mb-2">早晚雪質會變化，護具不能省</h4>
-                                <p class="text-xs text-slate-600 leading-relaxed">
-                                    越後湯澤降雪量大，早上常有鬆軟好滑的雪；下午人多或氣溫回暖，雪道易變成較重的濕雪或結冰硬面，摔倒會痛，防摔褲與護膝一定要穿！
-                                </p>
-                            </div>
-                            <div class="text-[11px] text-sky-600 font-bold">💡 點擊翻回正面</div>
-                        </div>
+                <!-- 切換控制列 -->
+                <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 mt-6 pt-5 border-t border-white/15">
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="prevNews()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">← 上一則</button>
+                        <button type="button" onclick="nextNews()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">下一則 →</button>
                     </div>
-                </div>
-
-                <!-- 卡片 4 -->
-                <div class="perspective-1000 h-56 cursor-pointer group" onclick="this.classList.toggle('flipped')">
-                    <div class="relative w-full h-full transform-style-3d">
-                        <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-slate-700 to-slate-900 text-white rounded-2xl p-5 flex flex-col justify-between shadow-md">
-                            <span class="text-3xl">🌫️</span>
-                            <div>
-                                <div class="text-xs text-slate-300 font-bold mb-1">觀念 04</div>
-                                <h3 class="text-lg font-black leading-snug">能見度與白化現象</h3>
-                            </div>
-                            <div class="text-xs text-amber-300 font-semibold">點擊翻面看解析 ↻</div>
-                        </div>
-                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white border-2 border-slate-300 rounded-2xl p-5 flex flex-col justify-between shadow-md">
-                            <div>
-                                <h4 class="font-bold text-sky-900 text-sm mb-2">Whiteout 時雪鏡是你的眼睛</h4>
-                                <p class="text-xs text-slate-600 leading-relaxed">
-                                    大雪或起霧時天地一片白，肉眼會看不清坡度起伏。配戴合適的雪鏡（陰天用高透光增豔片）能增加對比度並防止雪盲。
-                                </p>
-                            </div>
-                            <div class="text-[11px] text-sky-600 font-bold">💡 點擊翻回正面</div>
-                        </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="selectTodayNews()" class="px-3.5 py-2 rounded-xl bg-sky-500/30 hover:bg-sky-500/40 text-sky-200 border border-sky-400/30 text-xs font-bold transition">📅 今日推薦</button>
+                        <button type="button" onclick="randomNews()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black shadow transition">🎲 隨機換一則</button>
                     </div>
                 </div>
             </div>
 
-            <!-- 實戰查詢快速傳送門 -->
-            <div class="bg-sky-900/5 border border-sky-200 rounded-2xl p-5">
-                <h3 class="font-bold text-sky-950 text-sm sm:text-base mb-3">🔗 出發前實戰查詢傳送門</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <a href="https://www.snow-forecast.com/resorts/Iwappara/6day/mid" target="_blank" rel="noopener noreferrer"
-                        class="flex items-center justify-between px-4 py-3.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 shadow-sm transition group">
-                        <div>
-                            <div class="font-bold text-sky-950 text-sm">Snow-Forecast 岩原預報</div>
-                            <div class="text-xs text-slate-500">看降雪量、風速與體感溫度</div>
-                        </div>
-                        <span class="text-sky-600 font-bold group-hover:translate-x-1 transition">↗</span>
-                    </a>
-                    <a href="https://iwa-ppara.com/" target="_blank" rel="noopener noreferrer"
-                        class="flex items-center justify-between px-4 py-3.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 shadow-sm transition group">
-                        <div>
-                            <div class="font-bold text-sky-950 text-sm">岩原滑雪場官方網站</div>
-                            <div class="text-xs text-slate-500">即時雪道開放、纜車與接駁車</div>
-                        </div>
-                        <span class="text-sky-600 font-bold group-hover:translate-x-1 transition">↗</span>
-                    </a>
-                    <a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener noreferrer"
-                        class="flex items-center justify-between px-4 py-3.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 shadow-sm transition group">
-                        <div>
-                            <div class="font-bold text-sky-950 text-sm">日本氣象廳（湯澤町）</div>
-                            <div class="text-xs text-slate-500">最準確的官方天氣與降雪警報</div>
-                        </div>
-                        <span class="text-sky-600 font-bold group-hover:translate-x-1 transition">↗</span>
-                    </a>
-                </div>
+            <!-- 全部列表總覽模式 -->
+            <div id="newsGridView" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- 由 JS 動態渲染 -->
             </div>
         </section>
 
         <!-- ==========================================
-             區塊 5：岩原交通路線時間軸 & 雪場生存隨堂考
+             區塊 5：雪場生存隨堂考 (5 題互動測驗)
              ========================================== -->
-        <section id="transport" class="scroll-mt-28 space-y-10">
-            <!-- 交通時間軸 -->
-            <div>
-                <div class="flex items-center gap-3 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-sky-900 text-white flex items-center justify-center text-xl shadow">🚄</span>
-                    <div>
-                        <h2 class="text-xl sm:text-2xl font-black text-sky-950">岩原滑雪場交通路線</h2>
-                        <p class="text-slate-500 text-xs sm:text-sm">從東京出發最快不到 2 小時就能站上雪道！</p>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-3xl p-5 sm:p-7 border border-sky-100 shadow-sm">
-                    <div class="relative border-l-4 border-sky-200 ml-3 sm:ml-4 space-y-7 pl-6 sm:pl-8 py-1">
-                        <!-- Step 1 -->
-                        <div class="relative">
-                            <span class="absolute -left-[38px] sm:-left-[46px] top-0 w-7 h-7 rounded-full bg-sky-600 text-white text-xs font-black flex items-center justify-center ring-4 ring-white">1</span>
-                            <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <h3 class="font-black text-sky-950 text-base sm:text-lg">東京站 / 上野站 出發</h3>
-                                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">上越新幹線 約 70–80 分鐘</span>
-                            </div>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                搭乘「上越新幹線 (Toki / Tanigawa)」直達越後湯澤站。建議提前於 JR 東日本官網或現場劃位，雪季週末自由座容易客滿。
-                            </p>
-                        </div>
-
-                        <!-- Step 2 -->
-                        <div class="relative">
-                            <span class="absolute -left-[38px] sm:-left-[46px] top-0 w-7 h-7 rounded-full bg-sky-600 text-white text-xs font-black flex items-center justify-center ring-4 ring-white">2</span>
-                            <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <h3 class="font-black text-sky-950 text-base sm:text-lg">越後湯澤站（東口出站）</h3>
-                                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">步行 2 分鐘至巴士站牌</span>
-                            </div>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                出站後往「東口」方向走，外頭就有各大雪場的免費接駁巴士乘車處，尋找寫著「岩原スキー場 (Iwappara)」的專屬巴士。
-                            </p>
-                        </div>
-
-                        <!-- Step 3 -->
-                        <div class="relative">
-                            <span class="absolute -left-[38px] sm:-left-[46px] top-0 w-7 h-7 rounded-full bg-amber-500 text-white text-xs font-black flex items-center justify-center ring-4 ring-white">3</span>
-                            <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <h3 class="font-black text-sky-950 text-base sm:text-lg">岩原免費接駁巴士直達雪場</h3>
-                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">約 10–15 分鐘</span>
-                            </div>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                接駁車會停靠山腳（P1 入口）與山腰中腹（Resort Center 2），免轉車直接把大家送到雪場門口！
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- 領隊小提醒 -->
-                    <div class="mt-6 bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5">
-                        <div class="font-bold text-amber-900 text-sm sm:text-base mb-2 flex items-center gap-2">
-                            <span>📣</span> 領隊老手小提醒
-                        </div>
-                        <ul class="text-xs sm:text-sm text-amber-950/90 space-y-1.5 list-disc list-inside leading-relaxed">
-                            <li><strong>新幹線行李提醒：</strong>若攜帶超大型行李箱（長寬高總和超過 160cm），建議先確認行李放置空間或提前預約最後一排座位。</li>
-                            <li><strong>新手下車站點推薦：</strong>強烈建議搭接駁車直接坐到<strong>「中腹 Resort Center 2」</strong>！下車旁邊就是雪具租借處、寄物櫃，走出去立刻就是岩原最寬廣的新手大斜坡。</li>
-                        </ul>
-                    </div>
+        <section id="quiz" class="scroll-mt-28">
+            <div class="flex items-center gap-3 mb-5">
+                <span class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl shadow">📝</span>
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-sky-950">雪場生存隨堂考</h2>
+                    <p class="text-slate-500 text-xs sm:text-sm">共 5 題！出發前測測看你的安全觀念拿幾分？</p>
                 </div>
             </div>
 
-            <!-- 雪場生存隨堂考 (5 題互動測驗) -->
-            <div id="quiz" class="scroll-mt-28">
-                <div class="flex items-center gap-3 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl shadow">📝</span>
-                    <div>
-                        <h2 class="text-xl sm:text-2xl font-black text-sky-950">雪場生存隨堂考</h2>
-                        <p class="text-slate-500 text-xs sm:text-sm">共 5 題！出發前測測看你的安全觀念拿幾分？</p>
-                    </div>
+            <div class="bg-white rounded-3xl p-5 sm:p-7 border border-sky-100 shadow-sm">
+                <div id="quizContainer" class="space-y-6">
+                    <!-- 由 JS 動態渲染 5 題 -->
                 </div>
 
-                <div class="bg-white rounded-3xl p-5 sm:p-7 border border-sky-100 shadow-sm">
-                    <div id="quizContainer" class="space-y-6">
-                        <!-- 由 JS 動態渲染 5 題 -->
-                    </div>
-
-                    <!-- 測驗總分結果區 -->
-                    <div id="quizResultBox" class="hidden mt-8 rounded-2xl bg-gradient-to-br from-sky-900 to-sky-800 text-white p-6 text-center shadow-lg">
-                        <div class="text-sm text-sky-200 font-bold mb-1">測驗完成！你的雪場安全總分</div>
-                        <div id="quizScoreText" class="text-4xl sm:text-5xl font-black text-amber-300 my-2">5 / 5</div>
-                        <div id="quizTitleBadge" class="inline-block px-4 py-1.5 rounded-full bg-white/15 font-bold text-base mb-3"></div>
-                        <p id="quizFeedbackMsg" class="text-sm text-sky-100 max-w-md mx-auto mb-5"></p>
-                        <button onclick="resetQuiz()" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow transition">
-                            ↺ 重新測驗
-                        </button>
-                    </div>
+                <!-- 測驗總分結果區 -->
+                <div id="quizResultBox" class="hidden mt-8 rounded-2xl bg-gradient-to-br from-sky-900 to-sky-800 text-white p-6 text-center shadow-lg">
+                    <div class="text-sm text-sky-200 font-bold mb-1">測驗完成！你的雪場安全總分</div>
+                    <div id="quizScoreText" class="text-4xl sm:text-5xl font-black text-amber-300 my-2">5 / 5</div>
+                    <div id="quizTitleBadge" class="inline-block px-4 py-1.5 rounded-full bg-white/15 font-bold text-base mb-3"></div>
+                    <p id="quizFeedbackMsg" class="text-sm text-sky-100 max-w-md mx-auto mb-5"></p>
+                    <button onclick="resetQuiz()" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow transition">
+                        ↺ 重新測驗
+                    </button>
                 </div>
             </div>
         </section>
@@ -941,7 +1017,172 @@
     <!-- JavaScript 核心互動邏輯 -->
     <script>
         /* ==========================================
-           0. 岩原互動地圖 & 裝備租借試算邏輯
+           0A. NRT → 越後湯澤 轉乘時間試算器
+           ========================================== */
+        let transferGroup = 'A'; // 'A' (17:30) or 'BC' (19:00)
+        let customsMins = 45;
+
+        const skylinerSchedule = [
+            { dep: '18:03', arr: '18:44', train: 'Skyliner 44 號' },
+            { dep: '18:23', arr: '19:04', train: 'Skyliner 46 號' },
+            { dep: '18:43', arr: '19:24', train: 'Skyliner 48 號' },
+            { dep: '19:03', arr: '19:44', train: 'Skyliner 50 號' },
+            { dep: '19:23', arr: '20:04', train: 'Skyliner 52 號' },
+            { dep: '19:44', arr: '20:26', train: 'Skyliner 54 號' },
+            { dep: '20:04', arr: '20:46', train: 'Skyliner 56 號' },
+            { dep: '20:34', arr: '21:15', train: 'Skyliner 58 號' },
+            { dep: '21:05', arr: '21:47', train: 'Skyliner 60 號' }
+        ];
+
+        const shinkansenSchedule = [
+            { depUeno: '19:14', arrYuzawa: '20:25', name: '上越新幹線 Toki 339 號' },
+            { depUeno: '19:42', arrYuzawa: '20:54', name: '上越新幹線 Toki 341 號' },
+            { depUeno: '20:30', arrYuzawa: '21:43', name: '上越新幹線 Toki 343 號' },
+            { depUeno: '20:58', arrYuzawa: '22:11', name: '上越新幹線 Toki 345 號' },
+            { depUeno: '21:26', arrYuzawa: '22:39', name: '上越新幹線 Toki 347 號（末班車）' }
+        ];
+
+        function timeToMins(str) {
+            const [h, m] = str.split(':').map(Number);
+            return h * 60 + m;
+        }
+
+        function minsToTime(totalMins) {
+            const h = Math.floor(totalMins / 60) % 24;
+            const m = totalMins % 60;
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        }
+
+        function setTransferGroup(group) {
+            transferGroup = group;
+            const btnA = document.getElementById('btnGroupA');
+            const btnBC = document.getElementById('btnGroupBC');
+            if (group === 'A') {
+                btnA.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-sky-900 text-white shadow transition';
+                btnBC.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black text-slate-600 hover:text-sky-900 transition';
+            } else {
+                btnBC.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-amber-600 text-white shadow transition';
+                btnA.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black text-slate-600 hover:text-sky-900 transition';
+            }
+            calculateTransfer();
+        }
+
+        function setCustomsMins(mins) {
+            customsMins = mins;
+            document.querySelectorAll('.customs-btn').forEach(btn => {
+                if (Number(btn.dataset.mins) === mins) {
+                    btn.className = 'customs-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-600 shadow-sm transition';
+                } else {
+                    btn.className = 'customs-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-sky-400 transition';
+                }
+            });
+            calculateTransfer();
+        }
+
+        function calculateTransfer() {
+            const groupLabel = transferGroup === 'A' ? '珠妙' : '皓哥、于豐';
+            const arrivalStr = transferGroup === 'A' ? '17:30' : '19:00';
+            const arrivalMins = timeToMins(arrivalStr);
+            const platformReadyMins = arrivalMins + customsMins;
+            const platformReadyStr = minsToTime(platformReadyMins);
+
+            document.getElementById('customsExitTimeBadge').textContent = `${groupLabel} 預計 ${platformReadyStr} 抵達 Skyliner 月台`;
+
+            const matchedSkyliner = skylinerSchedule.find(s => timeToMins(s.dep) >= platformReadyMins);
+            const resultArea = document.getElementById('transferResultArea');
+
+            if (!matchedSkyliner) {
+                resultArea.innerHTML = renderMissedPlan(groupLabel, arrivalStr, platformReadyStr, '已錯過末班 Skyliner 前往上野的黃金時間');
+                return;
+            }
+
+            // 抵達京成上野後，預留至少 10 分鐘步行（約 6 分鐘）與過新幹線閘口
+            const uenoWalkReadyMins = timeToMins(matchedSkyliner.arr) + 10;
+            const matchedShinkansen = shinkansenSchedule.find(t => timeToMins(t.depUeno) >= uenoWalkReadyMins);
+
+            if (!matchedShinkansen) {
+                resultArea.innerHTML = renderMissedPlan(
+                    groupLabel,
+                    arrivalStr,
+                    platformReadyStr,
+                    `雖可搭上 ${matchedSkyliner.dep} 的 ${matchedSkyliner.train}（${matchedSkyliner.arr} 抵京成上野），但已趕不上 21:26 JR 上野發車的上越新幹線末班車`
+                );
+                return;
+            }
+
+            const transferBuffer = timeToMins(matchedShinkansen.depUeno) - timeToMins(matchedSkyliner.arr);
+            const isTight = transferBuffer <= 15 || matchedShinkansen.depUeno === '21:26';
+
+            const statusBanner = isTight
+                ? `<div class="rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 mb-5 flex items-start gap-3">
+                        <span class="text-2xl shrink-0">⚡</span>
+                        <div class="text-xs sm:text-sm text-amber-950">
+                            <strong class="font-black text-amber-900">${groupLabel} 極限銜接成功（上野轉乘緩衝 ${transferBuffer} 分鐘）！</strong><br>
+                            京成上野出站走到 JR 上野新幹線閘口需約 6 分鐘，建議<strong>提前在「JR 東日本網路訂票系統 (eki-net)」訂好指定席並綁定交通卡</strong>，不要現場排綠色窗口買票！
+                        </div>
+                   </div>`
+                : `<div class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-4 mb-5 flex items-start gap-3">
+                        <span class="text-2xl shrink-0">✅</span>
+                        <div class="text-xs sm:text-sm text-emerald-950">
+                            <strong class="font-black text-emerald-900">${groupLabel} 順暢銜接成功（上野轉乘緩衝 ${transferBuffer} 分鐘）！</strong><br>
+                            時間非常充裕，可在 JR 上野站內買好鐵路便當與飲料，悠閒搭上新幹線直達越後湯澤。
+                        </div>
+                   </div>`;
+
+            resultArea.innerHTML = `
+                ${statusBanner}
+                <div class="relative border-l-4 border-sky-200 ml-3 sm:ml-4 space-y-5 pl-6 sm:pl-8 py-1">
+                    <div class="relative">
+                        <span class="absolute -left-[38px] sm:-left-[46px] top-0 w-7 h-7 rounded-full bg-sky-600 text-white text-xs font-black flex items-center justify-center ring-4 ring-white">1</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-black text-sky-950 text-sm sm:text-base">${groupLabel} ${arrivalStr} 抵達成田機場 NRT → ${platformReadyStr} 完成出關</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">耗時 ${customsMins} 分鐘</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">入境後跟隨指標前往 B1「鐵道 / 京成電鐵 Skyliner」乘車處。</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-[38px] sm:-left-[46px] top-0 w-7 h-7 rounded-full bg-sky-600 text-white text-xs font-black flex items-center justify-center ring-4 ring-white">2</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-black text-sky-950 text-sm sm:text-base">${matchedSkyliner.dep} 成田機場出發 → ${matchedSkyliner.arr} 抵達京成上野</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">${matchedSkyliner.train}（全車對號座）</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">車程約 41 分鐘，票價約 ¥2,580（建議先買好電子票 QR Code 掃碼劃位最快）。</p>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-[38px] sm:-left-[46px] top-0 w-7 h-7 rounded-full bg-amber-500 text-white text-xs font-black flex items-center justify-center ring-4 ring-white">3</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-black text-sky-950 text-sm sm:text-base">${matchedShinkansen.depUeno} JR 上野站發車 → ${matchedShinkansen.arrYuzawa} 抵達越後湯澤站！</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">${matchedShinkansen.name}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">車程約 73 分鐘（票價約 ¥6,490）。抵達後即刻與先到夥伴會合，隔天一早直衝岩原接駁車！</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMissedPlan(groupLabel, arrivalStr, platformReadyStr, reasonText) {
+            return `
+                <div class="rounded-2xl bg-rose-50 border-2 border-rose-300 p-5 space-y-3">
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl shrink-0">🚨</span>
+                        <div>
+                            <div class="font-black text-rose-900 text-base">預警：若${groupLabel} ${arrivalStr} 抵達且耗時 ${customsMins} 分鐘（${platformReadyStr} 出關），將趕不上當晚末班新幹線！</div>
+                            <p class="text-xs sm:text-sm text-rose-800 mt-1">${reasonText}。</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border border-rose-200 text-xs sm:text-sm text-slate-700 space-y-1.5">
+                        <div class="font-black text-sky-950">🛡️ 備案計劃（Plan B）：上野站周邊過夜＋隔日首班車與珠妙會合</div>
+                        <p>1. 改搭較晚班次電鐵前往 <strong>JR 上野站</strong> 附近商務旅館休息一晚（不用半夜拖行李趕車）。</p>
+                        <p>2. 隔天一早搭乘 <strong>06:08 上野發車（07:22 抵越後湯澤）</strong> 的早班上越新幹線，正好趕上 07:30 岩原免費接駁車與租借店開門，完全不浪費第二天滑雪時間！</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* ==========================================
+           0B. 岩原互動地圖 & 裝備租借試算邏輯
            ========================================== */
         const coursesData = [
             {
@@ -1193,9 +1434,262 @@
         }
 
         /* ==========================================
-           1. 出發倒數計時器 (localStorage 儲存)
+           0C. 雪板版型弧度模擬器、選板指南 & 品牌圖鑑
            ========================================== */
-        const DEFAULT_TRIP_DATE = '2027-01-15';
+        const boardProfiles = [
+            {
+                id: 'camber',
+                name: 'Camber 傳統正拱',
+                tag: '抓地力最強・刻滑首選',
+                svg: `<svg viewBox="0 0 360 110" class="w-full h-auto">
+                        <line x1="20" y1="82" x2="340" y2="82" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6,4"/>
+                        <path d="M 35,62 Q 55,82 75,82 Q 180,62 285,82 Q 305,82 325,62" fill="none" stroke="#0c4a6e" stroke-width="6" stroke-linecap="round"/>
+                        <circle cx="75" cy="82" r="5" fill="#f43f5e"/>
+                        <circle cx="285" cy="82" r="5" fill="#f43f5e"/>
+                        <text x="180" y="56" font-size="11" font-weight="800" fill="#0284c7" text-anchor="middle">中央拱起（踩下後產生強大彈性與抓地力）</text>
+                      </svg>`,
+                edgeGrip: 95,
+                pop: 95,
+                powder: 55,
+                forgiveness: 45,
+                summary: '板身中央向上拱起，只有板頭與板尾兩側接觸雪面。當雙腳踩下時整條鋼邊會緊緊咬住雪地，高速滑行穩定、跳躍回彈力（Pop）最強，但新手初期轉彎較容易「卡刃（Catching Edge）」摔倒。'
+            },
+            {
+                id: 'rocker',
+                name: 'Rocker 反拱（香蕉板）',
+                tag: '最防卡刃・粉雪浮力佳',
+                svg: `<svg viewBox="0 0 360 110" class="w-full h-auto">
+                        <line x1="20" y1="82" x2="340" y2="82" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6,4"/>
+                        <path d="M 35,54 Q 180,96 325,54" fill="none" stroke="#0c4a6e" stroke-width="6" stroke-linecap="round"/>
+                        <circle cx="180" cy="82" r="5" fill="#f43f5e"/>
+                        <text x="180" y="45" font-size="11" font-weight="800" fill="#0284c7" text-anchor="middle">兩端上翹（轉向超輕鬆、粉雪自動浮起）</text>
+                      </svg>`,
+                edgeGrip: 55,
+                pop: 60,
+                powder: 90,
+                forgiveness: 95,
+                summary: '形狀像香蕉，中央貼地、板頭板尾大幅上翹。轉彎非常輕鬆且極度不容易卡刃，在深雪中板頭會自然浮起；但高速時板頭易震動、硬雪面抓地力較弱。'
+            },
+            {
+                id: 'flat',
+                name: 'Flat 平底版型',
+                tag: '穩定可預測・公園道具',
+                svg: `<svg viewBox="0 0 360 110" class="w-full h-auto">
+                        <line x1="20" y1="82" x2="340" y2="82" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6,4"/>
+                        <path d="M 35,64 L 65,80 L 295,80 L 325,64" fill="none" stroke="#0c4a6e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="65" cy="80" r="5" fill="#f43f5e"/>
+                        <circle cx="295" cy="80" r="5" fill="#f43f5e"/>
+                        <text x="180" y="60" font-size="11" font-weight="800" fill="#0284c7" text-anchor="middle">整段貼平雪面（平衡感好、反應溫和）</text>
+                      </svg>`,
+                edgeGrip: 75,
+                pop: 70,
+                powder: 70,
+                forgiveness: 80,
+                summary: '腳下整段板身平貼雪面，特性介於正拱與反拱之間。比反拱穩、比正拱好操控，對剛開始練習落葉飄與基礎轉彎的新手非常友善，也是玩鐵桿（Rail）道具的常見選擇。'
+            },
+            {
+                id: 'hybrid-camber',
+                name: 'Hybrid Camber 混合正拱',
+                tag: '全山王者・進階最熱門',
+                svg: `<svg viewBox="0 0 360 110" class="w-full h-auto">
+                        <line x1="20" y1="82" x2="340" y2="82" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6,4"/>
+                        <path d="M 35,56 Q 70,82 95,82 Q 180,66 265,82 Q 290,82 325,56" fill="none" stroke="#0c4a6e" stroke-width="6" stroke-linecap="round"/>
+                        <circle cx="95" cy="82" r="5" fill="#f43f5e"/>
+                        <circle cx="265" cy="82" r="5" fill="#f43f5e"/>
+                        <text x="180" y="52" font-size="11" font-weight="800" fill="#0284c7" text-anchor="middle">腳下正拱 ＋ 頭尾微翹（Rocker-Camber-Rocker）</text>
+                      </svg>`,
+                edgeGrip: 88,
+                pop: 85,
+                powder: 82,
+                forgiveness: 75,
+                summary: '目前市面上最受歡迎的「全山板（All-Mountain）」設計！雙腳之間保留正拱的抓地力與回彈，板頭板尾微幅上翹減少卡刃並增加粉雪浮力，一張板就能應付 90% 的雪況。'
+            },
+            {
+                id: 'hybrid-rocker',
+                name: 'Hybrid Rocker 混合反拱',
+                tag: '新手友善・花式平花',
+                svg: `<svg viewBox="0 0 360 110" class="w-full h-auto">
+                        <line x1="20" y1="82" x2="340" y2="82" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6,4"/>
+                        <path d="M 35,56 Q 90,82 125,74 Q 180,86 235,74 Q 270,82 325,56" fill="none" stroke="#0c4a6e" stroke-width="6" stroke-linecap="round"/>
+                        <circle cx="105" cy="80" r="5" fill="#f43f5e"/>
+                        <circle cx="180" cy="82" r="5" fill="#f43f5e"/>
+                        <circle cx="255" cy="80" r="5" fill="#f43f5e"/>
+                        <text x="180" y="50" font-size="11" font-weight="800" fill="#0284c7" text-anchor="middle">中央反拱 ＋ 腳下微正拱（Camber-Rocker-Camber）</text>
+                      </svg>`,
+                edgeGrip: 72,
+                pop: 78,
+                powder: 85,
+                forgiveness: 88,
+                summary: '雙腳之間為反拱設計方便旋轉與浮起，雙腳正下方加入兩段微正拱補強邊刃抓地力。容錯率高、玩平花（Butter）與樹林粉雪非常靈活，新手買第一張板也非常適合。'
+            }
+        ];
+
+        let selectedProfileId = 'camber';
+
+        function renderProfileTabs() {
+            const container = document.getElementById('profileTabsContainer');
+            container.innerHTML = boardProfiles.map(p => {
+                const active = p.id === selectedProfileId;
+                return `
+                    <button type="button" onclick="selectProfile('${p.id}')"
+                        class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-black border transition ${
+                            active
+                                ? 'bg-sky-900 text-white border-sky-900 shadow-sm'
+                                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-sky-50'
+                        }">
+                        ${p.name}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectProfile(id) {
+            selectedProfileId = id;
+            renderProfileTabs();
+            const p = boardProfiles.find(item => item.id === id) || boardProfiles[0];
+            document.getElementById('profileSvgContainer').innerHTML = p.svg;
+
+            const meters = [
+                { label: '邊刃抓地力 (Edge Grip)', val: p.edgeGrip, color: 'bg-sky-600' },
+                { label: '彈性回彈力 (Pop)', val: p.pop, color: 'bg-amber-500' },
+                { label: '粉雪浮力 (Float)', val: p.powder, color: 'bg-indigo-500' },
+                { label: '防卡刃容錯率 (Forgiveness)', val: p.forgiveness, color: 'bg-emerald-500' }
+            ];
+
+            document.getElementById('profileDetailContainer').innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-lg font-black text-sky-950">${p.name}</h4>
+                    <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">${p.tag}</span>
+                </div>
+                <div class="space-y-2.5">
+                    ${meters.map(m => `
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                                <span>${m.label}</span>
+                                <span>${m.val}%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full ${m.color} rounded-full transition-all duration-300" style="width: ${m.val}%"></div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">${p.summary}</p>
+            `;
+        }
+
+        // 新手 → 高手選板進階指南
+        const skillLevelsData = {
+            beginner: {
+                title: 'Lv.1 初學新手（第 1～5 天滑行）',
+                badge: '先租借練功・容錯率優先',
+                flex: '偏軟 Soft（Flex 2–4 / 10）',
+                profile: 'Flat 平底 / Rocker 反拱 / Hybrid Rocker',
+                shape: 'True Twin（雙向對稱板型，正反腳都能滑）',
+                advice: '剛起步最需要的是「輕鬆轉向」與「減少卡刃摔倒」。建議前兩天先在岩原官方 Salomon 租借中心租板練習，等學會穩定 S Turn 連續轉彎、確定自己喜歡單板或雙板後，再入手第一張屬於自己的全山板！'
+            },
+            intermediate: {
+                title: 'Lv.2 中階進階（可順暢滑行紅線、想提升速度）',
+                badge: '全山主力板・攻守兼備',
+                flex: '中等 Medium（Flex 5–6 / 10）',
+                profile: 'Hybrid Camber（Rocker-Camber-Rocker 混合正拱）',
+                shape: 'Directional Twin（微方向性雙向板，兼顧正反滑與巡航穩定）',
+                advice: '當你開始滑得越來越快、覺得軟板在高速時板頭會抖動，就是升級到「中等硬度＋混合正拱」的時候！這類板子既能讓你練習更銳利的切雪轉彎，去越後湯澤其他雪場遇到粉雪也能輕鬆應對。'
+            },
+            advanced: {
+                title: 'Lv.3 高手分流（依個人最愛風格專精）',
+                badge: '多板配置・專板專用',
+                flex: '偏硬 Stiff（Flex 7–9 / 10）※公園平花除外',
+                profile: '純 Camber 正拱（刻滑/跳台）或 Directional Rocker（粉雪）',
+                shape: '依玩法高度分化（見下方三大流派）',
+                advice: '① 極致刻滑派（Carving）：選硬派純 Camber 寬板，追求貼地壓彎的 G 力；② 粉雪樹林派（Powder）：選魚尾板（Swallowtail）或長板頭方向板，在深雪中享受衝浪感；③ 公園平花派（Park/Ground Trick）：選中軟度雙向板追求彈性與旋轉靈活度。'
+            }
+        };
+
+        function selectSkillLevel(lv) {
+            document.querySelectorAll('.skill-tab-btn').forEach(btn => {
+                if (btn.dataset.lv === lv) {
+                    btn.className = 'skill-tab-btn px-3 py-1.5 rounded-lg text-xs font-black bg-sky-900 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'skill-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-sky-900 transition';
+                }
+            });
+
+            const d = skillLevelsData[lv];
+            document.getElementById('skillLevelContent').innerHTML = `
+                <div class="rounded-2xl bg-sky-50/70 border border-sky-100 p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-black text-sky-950 text-base sm:text-lg">${d.title}</h4>
+                        <span class="px-3 py-1 rounded-full bg-sky-900 text-white text-xs font-bold">${d.badge}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="bg-white rounded-xl p-3 border border-sky-100">
+                            <div class="text-slate-400 font-bold mb-1">建議板身硬度 (Flex)</div>
+                            <div class="font-black text-sky-950">${d.flex}</div>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-sky-100">
+                            <div class="text-slate-400 font-bold mb-1">推薦弧度 (Profile)</div>
+                            <div class="font-black text-sky-950">${d.profile}</div>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-sky-100">
+                            <div class="text-slate-400 font-bold mb-1">板型幾何 (Shape)</div>
+                            <div class="font-black text-sky-950">${d.shape}</div>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-white p-4 rounded-xl border border-sky-100">
+                        💡 <strong>老手選板建議：</strong>${d.advice}
+                    </p>
+                </div>
+            `;
+        }
+
+        // 品牌圖鑑資料
+        const brandDatabase = {
+            snowboard: [
+                { name: 'Burton（美國）', tag: '單板界龍頭・系統最完整', desc: '現代單板運動奠基品牌，專利 The Channel 滑軌系統與 Step On 快穿固定器深受新手與玩家喜愛，經典型號 Custom 更是全山板標竿。' },
+                { name: 'Salomon（法國）', tag: '岩原官方合作品牌・高性價比', desc: '全線產品線極為均衡，從新手超好上手的 Sight / Pulse 到全山神板 Assassin，質感與耐用度俱佳，也是我們這次在岩原租借店會穿到的品牌！' },
+                { name: 'CAPiTA（奧地利）', tag: '環保工廠・設計潮流指標', desc: '擁有自建 100% 水力發電「Mothership」超級工廠，板身輕量化與彈性表現頂尖，代表作 DOA (Defenders of Awesome) 連續多年獲獎。' },
+                { name: 'Ride（美國）', tag: '硬派全山・穩定耐操', desc: '以強化邊牆技術（Slimewalls）減震聞名，代表作 Warpig 短寬板在雪道巡航與粉雪中都擁有驚人的操控樂趣。' },
+                { name: 'Jones（美國）', tag: '大山粉雪之王・環保先鋒', desc: '由傳奇大山滑手 Jeremy Jones 創立，專攻全山與野雪粉雪板（如 Flagship、Frontier），在日本粉雪聖地能見度極高。' },
+                { name: 'Lib Tech（美國）', tag: '波浪鋼邊・冰面抓地黑科技', desc: '美國手工製造，獨家 Magne-Traction 波浪狀鋸齒鋼邊像麵包刀一樣能死死咬住結冰硬雪面，經典作 Skate Banana 更是反拱板代表。' }
+            ],
+            ski: [
+                { name: 'Salomon（法國）', tag: '雙板全能霸主・岩原租借主力', desc: '從新手教學板、雪道刻滑板到 QST 自由式粉雪系列一應俱全，腳感親切容易駕馭，對初次接觸雙板的夥伴最友善。' },
+                { name: 'Atomic（奧地利）', tag: '競速血統・全山 Bent 系列', desc: '世界盃高山滑雪常勝軍，除了精準的 Redster 競技雪道板外，彩繪風格的 Bent Chetler 系列更是全球人氣最高的粉雪全山板。' },
+                { name: 'Völkl（德國）', tag: '德國工藝・高速穩定精準', desc: '以極致紮實的木芯結構與切雪穩定度著稱，Mantra 系列被無數外媒評為「全山雙板教科書」，滑行回饋感極為清晰。' },
+                { name: 'Faction（瑞士）', tag: '自由式與全山創意代表', desc: '起源於瑞士 Verbier，兼具輕量化與強力回彈，Prodigy 與 Mana 系列在年輕滑手與雙板公園玩家之間人氣極高。' },
+                { name: 'Blizzard（奧地利）', tag: '全山與粉雪雙冠王', desc: '旗下 Brahma / Anomaly 與 Rustler 系列在北美及日本雪場口碑極佳，特別擅長處理下午被滑亂的碎雪堆（Chop）。' },
+                { name: 'K2（美國）', tag: '美式自由風格・輕鬆好玩', desc: '美國歷史最悠久的滑雪品牌之一，Mindbender 系列兼具靈活性與穩定度，非常適合想在壓雪道與樹林間自由切換的玩家。' }
+            ]
+        };
+
+        function setBrandCategory(cat) {
+            const btnSb = document.getElementById('btnBrandSb');
+            const btnSki = document.getElementById('btnBrandSki');
+            if (cat === 'snowboard') {
+                btnSb.className = 'px-3.5 py-1.5 rounded-lg text-xs font-black bg-sky-900 text-white shadow-sm transition';
+                btnSki.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-sky-900 hover:bg-white transition';
+            } else {
+                btnSki.className = 'px-3.5 py-1.5 rounded-lg text-xs font-black bg-sky-900 text-white shadow-sm transition';
+                btnSb.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-sky-900 hover:bg-white transition';
+            }
+
+            const list = brandDatabase[cat];
+            document.getElementById('brandCardsGrid').innerHTML = list.map(b => `
+                <div class="rounded-2xl p-4 bg-slate-50/80 border border-slate-200/80 hover:border-sky-300 hover:bg-white transition">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <h4 class="font-black text-sky-950 text-base">${b.name}</h4>
+                    </div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold mb-2.5">${b.tag}</span>
+                    <p class="text-xs text-slate-600 leading-relaxed">${b.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        /* ==========================================
+           1. 出發倒數計時器 (預設 2027-01-23)
+           ========================================== */
+        const DEFAULT_TRIP_DATE = '2027-01-23';
         const tripDateInput = document.getElementById('tripDateInput');
 
         function initCountdown() {
@@ -1244,36 +1738,96 @@
         }
 
         /* ==========================================
-           2. 雪前體能特訓計時器 & 每日打卡
+           2. 雪前體能特訓計時器（含姿勢圖 & 教學影片）
            ========================================== */
         const exercises = [
-            {
-                id: 'squat',
-                name: '深蹲 (Squat)',
-                icon: '🦵',
-                tip: '雙腳與肩同寬、臀部向後坐，強化大腿股四頭肌，模擬滑雪站姿與緩衝。'
-            },
-            {
-                id: 'plank',
-                name: '棒式撐體 (Plank)',
-                icon: '🧘',
-                tip: '手肘撐地、身體呈一直線不塌腰，穩定核心肌群，轉彎與煞車更穩。'
-            },
-            {
-                id: 'lunge',
-                name: '弓箭步 (Lunge)',
-                icon: '🏃',
-                tip: '前後跨步下蹲至膝蓋約 90 度，訓練單腳平衡與下肢肌耐力。'
-            },
             {
                 id: 'wallsit',
                 name: '靠牆深蹲 (Wall Sit)',
                 icon: '🧱',
-                tip: '背部緊貼牆面、大腿與地面平行，模擬連續滑行時大腿的持續發力。'
+                targetMuscle: '大腿股四頭肌、臀大肌耐力',
+                tip: '模擬連續滑行時雙腿微蹲吸收雪面震動的肌耐力，新手防鐵腿第一神招！',
+                cues: ['背部與後腦勺緊貼牆面，雙腳與肩同寬向前跨出約 50 公分', '慢慢下蹲至大腿與地面平行（膝蓋呈 90 度），膝蓋朝腳尖方向不內夾', '雙手自然放身側或胸前，切勿用手撐在大腿上借力'],
+                mistake: '膝蓋超過腳尖太多或內八夾緊（會增加膝蓋韌帶壓力）。',
+                videoUrl: 'https://www.youtube.com/results?search_query=靠牆深蹲+正確姿勢+教學',
+                svg: `<svg viewBox="0 0 220 140" class="w-full h-32 mx-auto">
+                        <rect x="35" y="12" width="12" height="114" rx="4" fill="#94a3b8"/>
+                        <line x1="25" y1="126" x2="195" y2="126" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                        <!-- 人物靠牆坐姿 -->
+                        <circle cx="62" cy="30" r="11" fill="#0c4a6e"/>
+                        <line x1="56" y1="43" x2="56" y2="82" stroke="#0c4a6e" stroke-width="8" stroke-linecap="round"/>
+                        <line x1="56" y1="82" x2="108" y2="82" stroke="#f97316" stroke-width="8" stroke-linecap="round"/>
+                        <line x1="108" y1="82" x2="108" y2="122" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/>
+                        <line x1="58" y1="52" x2="92" y2="66" stroke="#0c4a6e" stroke-width="5" stroke-linecap="round"/>
+                        <text x="148" y="65" font-size="11" font-weight="800" fill="#0c4a6e">大腿平行地面</text>
+                        <text x="148" y="82" font-size="11" font-weight="800" fill="#f97316">膝蓋維持 90°</text>
+                      </svg>`
+            },
+            {
+                id: 'plank',
+                name: '棒式支撐 (Plank)',
+                icon: '🧘',
+                targetMuscle: '深層腹橫肌、下背核心肌群',
+                tip: '穩定軀幹中心，在雪道上轉彎換刃與遇到顛簸雪包時上半身才不會亂晃。',
+                cues: ['手肘位於肩膀正下方，前臂平貼地面，雙腳與肩同寬腳尖點地', '腹部與臀部同時收緊，讓耳朵、肩膀、髖關節與腳踝呈一直線', '視線看向前下方地板，保持均勻深呼吸不憋氣'],
+                mistake: '腰部往下塌陷（易造成下背痠痛）或屁股抬得太高。',
+                videoUrl: 'https://www.youtube.com/results?search_query=棒式+核心訓練+正確姿勢',
+                svg: `<svg viewBox="0 0 220 140" class="w-full h-32 mx-auto">
+                        <line x1="20" y1="115" x2="200" y2="115" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                        <!-- 人物棒式 -->
+                        <circle cx="42" cy="76" r="10" fill="#0c4a6e"/>
+                        <line x1="52" y1="80" x2="175" y2="106" stroke="#f97316" stroke-width="8" stroke-linecap="round"/>
+                        <polyline points="62,82 62,110 82,110" fill="none" stroke="#0c4a6e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="175" y1="106" x2="175" y2="112" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="48" y1="64" x2="180" y2="92" stroke="#10b981" stroke-width="2" stroke-dasharray="4,4"/>
+                        <text x="115" y="56" font-size="11" font-weight="800" fill="#059669" text-anchor="middle">頭、背、臀呈一直線不塌腰</text>
+                      </svg>`
+            },
+            {
+                id: 'skater',
+                name: '側向滑冰跳 (Skater Jumps)',
+                icon: '⛸️',
+                targetMuscle: '臀中肌、單腳動態平衡與爆發力',
+                tip: '高度還原滑雪時重心從左腳切換到右腳（換刃）的橫向發力與落地緩衝感！',
+                cues: ['微蹲預備，右腳向外側橫向跳出，以左腳單腳輕柔落地並屈膝緩衝', '右腳順勢交叉收到左腳後方（不落地），手臂自然擺動維持平衡', '穩定停頓 1 秒後，再向右側橫向跳回交替進行'],
+                mistake: '落地時膝蓋僵直鎖死（應讓髖部與膝蓋微彎像彈簧一樣吸震）。',
+                videoUrl: 'https://www.youtube.com/results?search_query=側向滑冰跳+Skater+Jumps+教學',
+                svg: `<svg viewBox="0 0 220 140" class="w-full h-32 mx-auto">
+                        <line x1="20" y1="122" x2="200" y2="122" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                        <!-- 橫向跳躍軌跡 -->
+                        <path d="M 65,42 Q 110,20 155,42" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4,3"/>
+                        <polygon points="155,42 148,36 150,45" fill="#f59e0b"/>
+                        <!-- 人物單腳落地姿 -->
+                        <circle cx="155" cy="54" r="10" fill="#0c4a6e"/>
+                        <line x1="152" y1="65" x2="145" y2="92" stroke="#0c4a6e" stroke-width="7" stroke-linecap="round"/>
+                        <polyline points="145,92 155,105 148,120" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="145" y1="92" x2="126" y2="108" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+                        <text x="82" y="75" font-size="11" font-weight="800" fill="#0c4a6e" text-anchor="middle">左右橫向跳躍</text>
+                        <text x="82" y="92" font-size="11" font-weight="800" fill="#f97316" text-anchor="middle">單腳微蹲緩衝</text>
+                      </svg>`
+            },
+            {
+                id: 'birddog',
+                name: '鳥狗式核心 (Bird-Dog)',
+                icon: '🐕',
+                targetMuscle: '深層核心抗旋轉能力、脊椎穩定度',
+                tip: '訓練上下半身協調與抗旋轉穩定性，防止初學轉彎時上半身過度甩動失衡。',
+                cues: ['採四足跪姿，手腕在肩膀正下方、膝蓋在髖關節正下方', '吐氣時同時向前伸直右手、向後伸直左腳，直到與軀幹呈水平直線', '骨盆保持水平不翻轉，停留 2 秒後慢慢收回並換邊操作'],
+                mistake: '後腳踢得過高導致下背反折凹陷，或骨盆向一側傾斜。',
+                videoUrl: 'https://www.youtube.com/results?search_query=鳥狗式+核心訓練+教學',
+                svg: `<svg viewBox="0 0 220 140" class="w-full h-32 mx-auto">
+                        <line x1="20" y1="120" x2="200" y2="120" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                        <!-- 鳥狗式對側伸展 -->
+                        <circle cx="75" cy="64" r="9" fill="#0c4a6e"/>
+                        <line x1="32" y1="68" x2="188" y2="68" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="82" y1="70" x2="82" y2="116" stroke="#0c4a6e" stroke-width="6" stroke-linecap="round"/>
+                        <polyline points="135,70 135,116 155,116" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <text x="110" y="45" font-size="11" font-weight="800" fill="#0c4a6e" text-anchor="middle">對側手腳水平延伸・骨盆不歪斜</text>
+                      </svg>`
             }
         ];
 
-        let selectedExerciseId = 'squat';
+        let selectedExerciseId = 'wallsit';
         let timerTotalSeconds = 30;
         let timerRemaining = 30;
         let timerInterval = null;
@@ -1293,10 +1847,11 @@
                         }">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-2xl">${ex.icon}</span>
-                            ${isSelected ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-600 text-white">已選擇</span>' : ''}
+                            ${isSelected ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-600 text-white">檢視中</span>' : ''}
                         </div>
                         <div>
                             <h3 class="font-bold text-sky-950 text-base mb-1">${ex.name}</h3>
+                            <p class="text-[11px] font-bold text-sky-700 mb-1.5">🎯 ${ex.targetMuscle}</p>
                             <p class="text-xs text-slate-600 leading-relaxed">${ex.tip}</p>
                         </div>
                     </button>
@@ -1304,11 +1859,38 @@
             }).join('');
         }
 
+        function renderExerciseVisualCard() {
+            const ex = exercises.find(e => e.id === selectedExerciseId) || exercises[0];
+            document.getElementById('exerciseVisualCard').innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span class="text-[11px] font-black uppercase tracking-wider text-sky-600">Posture Guide</span>
+                        <h3 class="font-black text-sky-950 text-base">${ex.icon} ${ex.name} 動作分解</h3>
+                    </div>
+                    <a href="${ex.videoUrl}" target="_blank" rel="noopener noreferrer"
+                        class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition">
+                        <span>▶️ 觀看教學影片</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+                <div class="bg-white rounded-xl p-2 border border-sky-100 mb-3">
+                    ${ex.svg}
+                </div>
+                <ul class="text-xs text-slate-700 space-y-1 list-disc list-inside leading-relaxed mb-2">
+                    ${ex.cues.map(c => `<li>${c}</li>`).join('')}
+                </ul>
+                <div class="text-[11px] text-rose-800 bg-rose-50 px-3 py-1.5 rounded-lg border border-rose-200">
+                    <strong>⚠️ 常見錯誤：</strong>${ex.mistake}
+                </div>
+            `;
+        }
+
         function selectExercise(id) {
             selectedExerciseId = id;
             const ex = exercises.find(e => e.id === id);
             document.getElementById('timerExerciseName').textContent = ex.name;
             renderExercises();
+            renderExerciseVisualCard();
             resetTimer();
         }
 
@@ -1600,6 +2182,213 @@
         }
 
         /* ==========================================
+           3B. 每日滑雪產業小知識 (SkiEssentials 靈感)
+           ========================================== */
+        const industryNewsItems = [
+            {
+                id: 1,
+                category: 'business',
+                catLabel: '🏢 雪場經營',
+                region: '🇺🇸 北美產業',
+                title: 'Epic Pass 與 Ikon Pass 如何改寫全球雪場商業模式？',
+                summary: '過去雪場靠單日高價雪票維生，遇上暖冬營收就暴跌；Vail Resorts（Epic）與 Alterra（Ikon）推出跨國聯票後，成功在雪季前半年就把現金流鎖進口袋，並吸引雪友跨洲旅行。',
+                takeaway: '這股聯票風潮也吹進日本！白馬谷、新雪谷（Niseko）與志賀高原都已加入國際聯票體系，帶動歐美雪客大幅湧入日本。'
+            },
+            {
+                id: 2,
+                category: 'climate',
+                catLabel: '🌨️ 氣候與雪質',
+                region: '🇯🇵 越後湯澤科學',
+                title: '為什麼越後湯澤海拔不高，卻能成為日本著名的「豪雪地帶」？',
+                summary: '冬季西伯利亞冷空氣吹過溫暖的日本海時吸飽水氣，一撞上新潟縣與群馬縣交界的谷川連峰便被迫急劇抬升冷卻，在低海拔的湯澤盆地降下驚人豪雪。',
+                takeaway: '岩原（山麓 420m）雪量厚實、氣溫相對溫和；同區域的 Kagura（神樂，最高 1,845m）則因海拔高，能保留更乾爽的粉雪並一路滑到 5 月！'
+            },
+            {
+                id: 3,
+                category: 'business',
+                catLabel: '🏢 雪場經營',
+                region: '🇯🇵 日本雪場觀察',
+                title: '日本雪場正悄悄導入「浮動票價（Dynamic Pricing）」與自動化閘門',
+                summary: '面對人工短缺與設備老化，越來越多日本雪場汰換人工剪票，改採 RFID 感應雪卡，並仿效機票訂價模式：越早線上購票越便宜，現場臨櫃買最貴。',
+                takeaway: '出發前先幫大家在網路上買好岩原早鳥券或組合套票，通常能比現場窗口省下 15%～25% 的預算！'
+            },
+            {
+                id: 4,
+                category: 'trends',
+                catLabel: '📊 人口與趨勢',
+                region: '🌍 全球數據',
+                title: '全球每年超過 3.6 億滑雪人次：亞洲市場成為成長最強引擎',
+                summary: '根據國際滑雪報告統計，全球滑雪人口高度集中於阿爾卑斯山脈與北美，但近年成長最快的區域來自亞洲（包含日本入境滑雪旅遊與中國室內/室外雪場擴張）。',
+                takeaway: '越後湯澤因為從東京搭新幹線只要 75 分鐘，成為國際自由行與初次體驗滑雪旅客的首選門戶。'
+            },
+            {
+                id: 5,
+                category: 'tech',
+                catLabel: '⚙️ 裝備科技',
+                region: '⚙️ 器材演進',
+                title: '從單板紅回雙板！BOA 鋼絲旋鈕系統正式改寫 Ski Boots 歷史',
+                summary: '過去 BOA 旋鈕幾乎只出現在單板雪鞋上，近兩年 Salomon、Atomic、K2 等大廠全面推出搭載 H+i1 雙向微調 BOA 系統的雙板雪靴，解決傳統金屬扣環壓迫腳背的痛點。',
+                takeaway: '穿脫更快、包覆更均勻，這也是近年 SkiEssentials 頻道討論度最高的裝備革命之一。'
+            },
+            {
+                id: 6,
+                category: 'climate',
+                catLabel: '🌨️ 氣候與雪質',
+                region: '🌱 永續與造雪',
+                title: '對抗暖冬黑科技：「Snow Farming（存雪技術）」與全自動造雪機',
+                summary: '北歐與北美部分雪場會在春天雪季結束前，將龐大雪堆集中並蓋上厚達 50 公分的木屑或反光保溫毯，到秋天竟能保留超過 75% 的雪量，確保雪場準時開門營業！',
+                takeaway: '現代全自動造雪機則能即時偵測濕球溫度與風向，只用純水與高壓空氣就能在零下幾度精準噴出高品質人造雪。'
+            },
+            {
+                id: 7,
+                category: 'business',
+                catLabel: '🏢 雪場經營',
+                region: '🏔️ 四季營運轉型',
+                title: '不只靠冬天賺錢：北美與日本雪場的「綠色季節（Green Season）」革命',
+                summary: '為了降低對冬季降雪的依賴，現代滑雪度假村紛紛在夏秋季轉型為登山車（MTB）下坡公園、高山滑索與雲海觀景露台，讓纜車全年都能創造營收。',
+                takeaway: '越後湯澤附近的湯澤高原與 Gala 湯澤，夏天也都有高山植物園與夏季滑道，四季都值得造訪。'
+            },
+            {
+                id: 8,
+                category: 'tech',
+                catLabel: '⚙️ 裝備科技',
+                region: '🛡️ 安全與環保',
+                title: '為什麼專業滑雪板蠟全面禁用「含氟（Fluoro）成分」？',
+                summary: '過去競速滑雪蠟常添加全氟化合物（PFAS）來減少水膜摩擦，但因 PFAS 屬於無法自然分解的「永久化學物質」，國際滑雪總會（FIS）已全面禁賽含氟雪蠟。',
+                takeaway: '現在市面上的環保無氟蠟（Fluoro-Free Wax）不僅對高山生態更友善，在一般雪道上的滑行速度也已媲美傳統產品。'
+            },
+            {
+                id: 9,
+                category: 'trends',
+                catLabel: '📊 人口與趨勢',
+                region: '🚄 綠色旅遊趨勢',
+                title: '「搭火車去滑雪」成為歐美與日本最受推崇的低碳滑雪模式',
+                summary: '研究顯示，一趟滑雪旅行中超過 70% 的碳排放來自「交通移動」而非雪場纜車。因此能直接靠鐵路抵達的雪場，在永續旅遊評比中大受歡迎。',
+                takeaway: '我們這次從東京搭上越新幹線直達越後湯澤，再轉乘免費接駁車上岩原，正是最經典又環保的鐵道滑雪玩法！'
+            },
+            {
+                id: 10,
+                category: 'tech',
+                catLabel: '⚙️ 裝備科技',
+                region: '🥾 雙板鞋底標準',
+                title: '租借雙板時常聽到的「GripWalk 鞋底」是什麼？',
+                summary: '傳統雙板雪鞋底又硬又平，走在結冰停車場或餐廳階梯上極易滑倒；新世代 GripWalk 採用弧形防滑橡膠鞋底，走路像穿登山靴一樣輕鬆安全，且仍能與相容固定器自動脫離。',
+                takeaway: '新手在雪場走樓梯去上廁所或餐廳吃披薩時，防滑鞋底能大大減少還沒上雪道就滑倒的尷尬！'
+            }
+        ];
+
+        let activeNewsCategory = 'all';
+        let currentNewsIndex = 0;
+        let isNewsGridMode = false;
+
+        function getFilteredNews() {
+            if (activeNewsCategory === 'all') return industryNewsItems;
+            return industryNewsItems.filter(item => item.category === activeNewsCategory);
+        }
+
+        function filterIndustryNews(cat) {
+            activeNewsCategory = cat;
+            currentNewsIndex = 0;
+            document.querySelectorAll('.news-cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-900 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition';
+                }
+            });
+            renderIndustryNews();
+        }
+
+        function toggleNewsViewMode() {
+            isNewsGridMode = !isNewsGridMode;
+            const singleView = document.getElementById('newsSingleCardView');
+            const gridView = document.getElementById('newsGridView');
+            const btn = document.getElementById('btnToggleNewsMode');
+
+            if (isNewsGridMode) {
+                singleView.classList.add('hidden');
+                gridView.classList.remove('hidden');
+                btn.textContent = '🃏 切換回「每日精選單卡」';
+            } else {
+                singleView.classList.remove('hidden');
+                gridView.classList.add('hidden');
+                btn.textContent = '📋 切換為「全部列表總覽」';
+            }
+            renderIndustryNews();
+        }
+
+        function selectTodayNews() {
+            activeNewsCategory = 'all';
+            filterIndustryNews('all');
+            const today = new Date();
+            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+            currentNewsIndex = dayOfYear % industryNewsItems.length;
+            renderIndustryNews();
+        }
+
+        function prevNews() {
+            const list = getFilteredNews();
+            currentNewsIndex = (currentNewsIndex - 1 + list.length) % list.length;
+            renderIndustryNews();
+        }
+
+        function nextNews() {
+            const list = getFilteredNews();
+            currentNewsIndex = (currentNewsIndex + 1) % list.length;
+            renderIndustryNews();
+        }
+
+        function randomNews() {
+            const list = getFilteredNews();
+            if (list.length <= 1) return;
+            let nextIdx = currentNewsIndex;
+            while (nextIdx === currentNewsIndex) {
+                nextIdx = Math.floor(Math.random() * list.length);
+            }
+            currentNewsIndex = nextIdx;
+            renderIndustryNews();
+        }
+
+        function renderIndustryNews() {
+            const list = getFilteredNews();
+            if (list.length === 0) return;
+            if (currentNewsIndex >= list.length) currentNewsIndex = 0;
+
+            const item = list[currentNewsIndex];
+            document.getElementById('newsSingleCardContent').innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold">${item.catLabel}</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-semibold">${item.region}</span>
+                    </div>
+                    <span class="text-xs font-bold text-sky-300">第 ${currentNewsIndex + 1} / ${list.length} 則</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-black text-white leading-snug mb-3">${item.title}</h3>
+                <p class="text-sm sm:text-base text-sky-100/90 leading-relaxed mb-5">${item.summary}</p>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                    <div class="text-xs font-black text-amber-300 mb-1">🎿 與我們這趟岩原之旅的關聯：</div>
+                    <p class="text-xs sm:text-sm text-white/95 leading-relaxed">${item.takeaway}</p>
+                </div>
+            `;
+
+            document.getElementById('newsGridView').innerHTML = list.map((n, idx) => `
+                <div class="bg-white rounded-2xl p-5 border border-sky-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-xs font-bold">${n.catLabel}</span>
+                            <span class="text-xs text-slate-400 font-bold">#${idx + 1} • ${n.region}</span>
+                        </div>
+                        <h4 class="font-black text-sky-950 text-base mb-2 leading-snug">${n.title}</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">${n.summary}</p>
+                    </div>
+                    <div class="bg-amber-50 rounded-xl p-3 border border-amber-200/80 text-xs text-amber-950">
+                        <strong>💡 旅途亮點：</strong>${n.takeaway}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* ==========================================
            4. 雪場生存隨堂考 (5 題互動測驗)
            ========================================== */
         const quizQuestions = [
@@ -1760,13 +2549,19 @@
            ========================================== */
         window.addEventListener('DOMContentLoaded', () => {
             initCountdown();
+            setTransferGroup('A');
             filterCourses('all');
             calculateRental();
+            selectProfile('camber');
+            selectSkillLevel('beginner');
+            setBrandCategory('snowboard');
             renderExercises();
+            renderExerciseVisualCard();
             setTimerPreset(30, 'work');
             renderCheckins();
             updateLayering(Number(tempSlider.value));
             renderPackingList();
+            selectTodayNews();
             renderQuiz();
         });
     </script>
