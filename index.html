@@ -89,7 +89,7 @@
                     <a href="#gear-guide" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">板型品牌</a>
                     <a href="#fitness" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">體能特訓</a>
                     <a href="#gear" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">穿搭行李</a>
-                    <a href="#industry-news" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">產業小知識</a>
+                    <a href="#industry-news" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">產業週報</a>
                     <a href="#food" class="px-2.5 py-2 rounded-lg hover:bg-sky-50 hover:text-sky-700 transition">周邊美食</a>
                     <a href="#quiz" class="px-3 py-2 rounded-lg bg-amber-500 text-white hover:bg-amber-600 transition ml-1">隨堂考</a>
                 </nav>
@@ -102,7 +102,7 @@
                 <a href="#gear-guide" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">🏂 板型品牌</a>
                 <a href="#fitness" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">💪 體能</a>
                 <a href="#gear" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">🧥 穿搭行李</a>
-                <a href="#industry-news" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">📰 產業知識</a>
+                <a href="#industry-news" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-sky-100">📰 產業週報</a>
                 <a href="#quiz" class="shrink-0 px-3 py-1.5 rounded-full bg-amber-100 text-amber-900">📝 隨堂考</a>
                 <a href="#food" class="shrink-0 px-3 py-1.5 rounded-full bg-rose-100 text-rose-900">🍜 周邊美食</a>
             </nav>
@@ -743,32 +743,38 @@
         </section>
 
         <!-- ==========================================
-             新增區塊 D：每日滑雪產業小知識 (Daily Ski Industry Briefing)
+             區塊 D：滑雪產業小週報 (Weekly Ski Industry Report)
+             每週五 09:00（台灣時間）更新，資料來源為 weekly-report.json
              ========================================== -->
         <section id="industry-news" class="scroll-mt-28">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                 <div class="flex items-center gap-3">
                     <span class="w-10 h-10 rounded-xl bg-sky-900 text-white flex items-center justify-center text-xl shadow">📰</span>
                     <div>
-                        <h2 class="text-xl sm:text-2xl font-black text-sky-950">每日滑雪產業小知識</h2>
-                        <p class="text-slate-500 text-xs sm:text-sm">靈感來自 SkiEssentials《Top 5 Fridays》，帶你從雪場經營、氣候科學看懂美日滑雪產業！</p>
+                        <h2 class="text-xl sm:text-2xl font-black text-sky-950">滑雪產業小週報</h2>
+                        <p class="text-slate-500 text-xs sm:text-sm">每週五 09:00（台灣時間）更新：整理歐美滑雪媒體與論壇的產業動態，單板、雙板都看得到。</p>
                     </div>
                 </div>
-                <a href="https://www.youtube.com/@SkiEssentials" target="_blank" rel="noopener noreferrer"
-                    class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold transition">
-                    <span>▶️ SkiEssentials 頻道</span>
-                    <span>↗</span>
-                </a>
+                <div class="self-start sm:self-auto flex flex-col items-start sm:items-end gap-1.5">
+                    <select id="newsIssueSelect" onchange="selectIssue(this.value)"
+                        class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700">
+                    </select>
+                    <span id="newsNextIssueText" class="text-xs text-slate-500"></span>
+                </div>
             </div>
 
+            <!-- 本期資訊 -->
+            <div id="newsIssueMeta" class="mb-4 rounded-2xl bg-sky-50 border border-sky-100 px-4 py-3 text-xs sm:text-sm text-sky-950 leading-relaxed"></div>
+
             <!-- 主題篩選 & 檢視模式切換 -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="newsCategoryBar">
-                    <button type="button" onclick="filterIndustryNews('all')" data-cat="all" class="news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-900 text-white shadow-sm transition">全部主題 (10)</button>
-                    <button type="button" onclick="filterIndustryNews('business')" data-cat="business" class="news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">🏢 雪場經營</button>
-                    <button type="button" onclick="filterIndustryNews('climate')" data-cat="climate" class="news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">🌨️ 氣候與雪質</button>
-                    <button type="button" onclick="filterIndustryNews('trends')" data-cat="trends" class="news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">📊 人口與趨勢</button>
+                    <button type="button" onclick="filterIndustryNews('all')" data-cat="all" class="news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-900 text-white shadow-sm transition">全部主題</button>
+                    <button type="button" onclick="filterIndustryNews('business')" data-cat="business" class="news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">🏢 集團與雪場經營</button>
+                    <button type="button" onclick="filterIndustryNews('pricing')" data-cat="pricing" class="news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">🎫 票價與纜車</button>
+                    <button type="button" onclick="filterIndustryNews('climate')" data-cat="climate" class="news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">🌨️ 氣候與雪況</button>
                     <button type="button" onclick="filterIndustryNews('tech')" data-cat="tech" class="news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">⚙️ 裝備科技</button>
+                    <button type="button" onclick="filterIndustryNews('trends')" data-cat="trends" class="news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">📊 市場與趨勢</button>
                 </div>
 
                 <button type="button" onclick="toggleNewsViewMode()" id="btnToggleNewsMode"
@@ -777,7 +783,14 @@
                 </button>
             </div>
 
-            <!-- 單張每日精選卡片模式 -->
+            <!-- 單雙板篩選 -->
+            <div class="flex items-center gap-1.5 mb-4" id="newsDisciplineBar">
+                <button type="button" onclick="filterDiscipline('all')" data-disc="all" class="news-disc-btn px-3 py-1 rounded-full text-xs font-bold bg-sky-900 text-white transition">單雙板全部</button>
+                <button type="button" onclick="filterDiscipline('ski')" data-disc="ski" class="news-disc-btn px-3 py-1 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">🎿 雙板</button>
+                <button type="button" onclick="filterDiscipline('snowboard')" data-disc="snowboard" class="news-disc-btn px-3 py-1 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition">🏂 單板</button>
+            </div>
+
+            <!-- 單則精選卡片模式 -->
             <div id="newsSingleCardView" class="bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
                 <div class="absolute -right-16 -top-16 w-56 h-56 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
                 <div id="newsSingleCardContent" class="relative z-10">
@@ -791,7 +804,7 @@
                         <button type="button" onclick="nextNews()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">下一則 →</button>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button type="button" onclick="selectTodayNews()" class="px-3.5 py-2 rounded-xl bg-sky-500/30 hover:bg-sky-500/40 text-sky-200 border border-sky-400/30 text-xs font-bold transition">📅 今日推薦</button>
+                        <button type="button" onclick="firstNews()" class="px-3.5 py-2 rounded-xl bg-sky-500/30 hover:bg-sky-500/40 text-sky-200 border border-sky-400/30 text-xs font-bold transition">📌 本期頭條</button>
                         <button type="button" onclick="randomNews()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black shadow transition">🎲 隨機換一則</button>
                     </div>
                 </div>
@@ -801,33 +814,36 @@
             <div id="newsGridView" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- 由 JS 動態渲染 -->
             </div>
+
+            <p class="mt-3 text-[11px] text-slate-400 leading-relaxed">週報內容為整理與改寫自各來源報導，詳細內容請點選每則下方的來源連結。訴訟、併購等消息多為單方說法或媒體報導，請以官方公告為準。</p>
         </section>
 
         <!-- ==========================================
-             區塊 5：雪場生存隨堂考 (5 題互動測驗)
+             區塊 5：滑雪小知識隨堂考（每天 09:00 更新，每次 5 題）
              ========================================== -->
         <section id="quiz" class="scroll-mt-28">
             <div class="flex items-center gap-3 mb-5">
                 <span class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl shadow">📝</span>
                 <div>
-                    <h2 class="text-xl sm:text-2xl font-black text-sky-950">雪場生存隨堂考</h2>
-                    <p class="text-slate-500 text-xs sm:text-sm">共 5 題！出發前測測看你的安全觀念拿幾分？</p>
+                    <h2 class="text-xl sm:text-2xl font-black text-sky-950">滑雪小知識隨堂考</h2>
+                    <p class="text-slate-500 text-xs sm:text-sm">每天 09:00（台灣時間）換一組新題目，涵蓋安全、技巧、裝備、雪況到產業文化！<span id="quizDateText" class="ml-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold"></span></p>
+                    <p id="quizNextText" class="text-slate-400 text-[11px] mt-0.5"></p>
                 </div>
             </div>
 
             <div class="bg-white rounded-3xl p-5 sm:p-7 border border-sky-100 shadow-sm">
                 <div id="quizContainer" class="space-y-6">
-                    <!-- 由 JS 動態渲染 5 題 -->
+                    <!-- 由 JS 動態渲染今日 5 題 -->
                 </div>
 
                 <!-- 測驗總分結果區 -->
                 <div id="quizResultBox" class="hidden mt-8 rounded-2xl bg-gradient-to-br from-sky-900 to-sky-800 text-white p-6 text-center shadow-lg">
-                    <div class="text-sm text-sky-200 font-bold mb-1">測驗完成！你的雪場安全總分</div>
+                    <div class="text-sm text-sky-200 font-bold mb-1">今日測驗完成！你的滑雪知識總分</div>
                     <div id="quizScoreText" class="text-4xl sm:text-5xl font-black text-amber-300 my-2">5 / 5</div>
                     <div id="quizTitleBadge" class="inline-block px-4 py-1.5 rounded-full bg-white/15 font-bold text-base mb-3"></div>
                     <p id="quizFeedbackMsg" class="text-sm text-sky-100 max-w-md mx-auto mb-5"></p>
                     <button onclick="resetQuiz()" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow transition">
-                        ↺ 重新測驗
+                        ↺ 重新作答今日題組
                     </button>
                 </div>
             </div>
@@ -1996,120 +2012,288 @@
         }
 
         /* ==========================================
-           3B. 每日滑雪產業小知識 (SkiEssentials 靈感)
+           3B. 滑雪產業小週報（每週五 09:00 台灣時間更新）
+           資料來源：weekly-report.json（同資料夾）；讀不到時使用下方內建資料
            ========================================== */
-        const industryNewsItems = [
-            {
-                id: 1,
-                category: 'business',
-                catLabel: '🏢 雪場經營',
-                region: '🇺🇸 北美產業',
-                title: 'Epic Pass 與 Ikon Pass 如何改寫全球雪場商業模式？',
-                summary: '過去雪場靠單日高價雪票維生，遇上暖冬營收就暴跌；Vail Resorts（Epic）與 Alterra（Ikon）推出跨國聯票後，成功在雪季前半年就把現金流鎖進口袋，並吸引雪友跨洲旅行。',
-                takeaway: '這股聯票風潮也吹進日本！白馬谷、新雪谷（Niseko）與志賀高原都已加入國際聯票體系，帶動歐美雪客大幅湧入日本。'
-            },
-            {
-                id: 2,
-                category: 'climate',
-                catLabel: '🌨️ 氣候與雪質',
-                region: '🇯🇵 越後湯澤科學',
-                title: '為什麼越後湯澤海拔不高，卻能成為日本著名的「豪雪地帶」？',
-                summary: '冬季西伯利亞冷空氣吹過溫暖的日本海時吸飽水氣，一撞上新潟縣與群馬縣交界的谷川連峰便被迫急劇抬升冷卻，在低海拔的湯澤盆地降下驚人豪雪。',
-                takeaway: '岩原（山麓 420m）雪量厚實、氣溫相對溫和；同區域的 Kagura（神樂，最高 1,845m）則因海拔高，能保留更乾爽的粉雪並一路滑到 5 月！'
-            },
-            {
-                id: 3,
-                category: 'business',
-                catLabel: '🏢 雪場經營',
-                region: '🇯🇵 日本雪場觀察',
-                title: '日本雪場正悄悄導入「浮動票價（Dynamic Pricing）」與自動化閘門',
-                summary: '面對人工短缺與設備老化，越來越多日本雪場汰換人工剪票，改採 RFID 感應雪卡，並仿效機票訂價模式：越早線上購票越便宜，現場臨櫃買最貴。',
-                takeaway: '出發前先幫大家在網路上買好岩原早鳥券或組合套票，通常能比現場窗口省下 15%～25% 的預算！'
-            },
-            {
-                id: 4,
-                category: 'trends',
-                catLabel: '📊 人口與趨勢',
-                region: '🌍 全球數據',
-                title: '全球每年超過 3.6 億滑雪人次：亞洲市場成為成長最強引擎',
-                summary: '根據國際滑雪報告統計，全球滑雪人口高度集中於阿爾卑斯山脈與北美，但近年成長最快的區域來自亞洲（包含日本入境滑雪旅遊與中國室內/室外雪場擴張）。',
-                takeaway: '越後湯澤因為從東京搭新幹線只要 75 分鐘，成為國際自由行與初次體驗滑雪旅客的首選門戶。'
-            },
-            {
-                id: 5,
-                category: 'tech',
-                catLabel: '⚙️ 裝備科技',
-                region: '⚙️ 器材演進',
-                title: '從單板紅回雙板！BOA 鋼絲旋鈕系統正式改寫 Ski Boots 歷史',
-                summary: '過去 BOA 旋鈕幾乎只出現在單板雪鞋上，近兩年 Salomon、Atomic、K2 等大廠全面推出搭載 H+i1 雙向微調 BOA 系統的雙板雪靴，解決傳統金屬扣環壓迫腳背的痛點。',
-                takeaway: '穿脫更快、包覆更均勻，這也是近年 SkiEssentials 頻道討論度最高的裝備革命之一。'
-            },
-            {
-                id: 6,
-                category: 'climate',
-                catLabel: '🌨️ 氣候與雪質',
-                region: '🌱 永續與造雪',
-                title: '對抗暖冬黑科技：「Snow Farming（存雪技術）」與全自動造雪機',
-                summary: '北歐與北美部分雪場會在春天雪季結束前，將龐大雪堆集中並蓋上厚達 50 公分的木屑或反光保溫毯，到秋天竟能保留超過 75% 的雪量，確保雪場準時開門營業！',
-                takeaway: '現代全自動造雪機則能即時偵測濕球溫度與風向，只用純水與高壓空氣就能在零下幾度精準噴出高品質人造雪。'
-            },
-            {
-                id: 7,
-                category: 'business',
-                catLabel: '🏢 雪場經營',
-                region: '🏔️ 四季營運轉型',
-                title: '不只靠冬天賺錢：北美與日本雪場的「綠色季節（Green Season）」革命',
-                summary: '為了降低對冬季降雪的依賴，現代滑雪度假村紛紛在夏秋季轉型為登山車（MTB）下坡公園、高山滑索與雲海觀景露台，讓纜車全年都能創造營收。',
-                takeaway: '越後湯澤附近的湯澤高原與 Gala 湯澤，夏天也都有高山植物園與夏季滑道，四季都值得造訪。'
-            },
-            {
-                id: 8,
-                category: 'tech',
-                catLabel: '⚙️ 裝備科技',
-                region: '🛡️ 安全與環保',
-                title: '為什麼專業滑雪板蠟全面禁用「含氟（Fluoro）成分」？',
-                summary: '過去競速滑雪蠟常添加全氟化合物（PFAS）來減少水膜摩擦，但因 PFAS 屬於無法自然分解的「永久化學物質」，國際滑雪總會（FIS）已全面禁賽含氟雪蠟。',
-                takeaway: '現在市面上的環保無氟蠟（Fluoro-Free Wax）不僅對高山生態更友善，在一般雪道上的滑行速度也已媲美傳統產品。'
-            },
-            {
-                id: 9,
-                category: 'trends',
-                catLabel: '📊 人口與趨勢',
-                region: '🚄 綠色旅遊趨勢',
-                title: '「搭火車去滑雪」成為歐美與日本最受推崇的低碳滑雪模式',
-                summary: '研究顯示，一趟滑雪旅行中超過 70% 的碳排放來自「交通移動」而非雪場纜車。因此能直接靠鐵路抵達的雪場，在永續旅遊評比中大受歡迎。',
-                takeaway: '我們這次從東京搭上越新幹線直達越後湯澤，再轉乘免費接駁車上岩原，正是最經典又環保的鐵道滑雪玩法！'
-            },
-            {
-                id: 10,
-                category: 'tech',
-                catLabel: '⚙️ 裝備科技',
-                region: '🥾 雙板鞋底標準',
-                title: '租借雙板時常聽到的「GripWalk 鞋底」是什麼？',
-                summary: '傳統雙板雪鞋底又硬又平，走在結冰停車場或餐廳階梯上極易滑倒；新世代 GripWalk 採用弧形防滑橡膠鞋底，走路像穿登山靴一樣輕鬆安全，且仍能與相容固定器自動脫離。',
-                takeaway: '新手在雪場走樓梯去上廁所或餐廳吃披薩時，防滑鞋底能大大減少還沒上雪道就滑倒的尷尬！'
-            }
-        ];
+        const EMBEDDED_REPORT = {
+        "updatedAt": "2026-11-29T12:00:00+08:00",
+        "issues": [
+                {
+                        "id": "2026-11-29",
+                        "label": "試刊號",
+                        "publishedAt": "2026-11-29",
+                        "period": "以 2026 年 11 月為主的近期焦點",
+                        "intro": "本期為手動搜尋整理的試刊號，資料來自歐美、日韓滑雪新聞與產業媒體。之後每週五 09:00（台灣時間）更新一期。",
+                        "items": [
+                                {
+                                        "category": "business",
+                                        "discipline": "both",
+                                        "region": "🇺🇸 北美集團",
+                                        "title": "Vail Resorts 委託書大戰升溫：財報下滑、通行證銷量衰退",
+                                        "summary": "激進投資人 Oasis Management 提名董事會候選人，與 Vail 展開委託書爭奪。Vail 2026 財年淨利約 1.475 億美元，前一年約 2.8 億；截至 9 月 18 日，雪季通行證銷量較去年同期少約 12%。10 月 30 日 Baron Capital 公開表態支持現任管理層；11 月初 Oasis 撤下兩位猶他州提名人，改主推前迪士尼 CEO Chapek 等人。Cloudflare 執行長 Matthew Prince 也持續公開表示想買下 Park City Mountain。",
+                                        "takeaway": "Epic Pass 的定價、雪場資產要不要出售，都可能受董事會結果影響。Vail CEO 今年 6 月也坦言通行證市場已進入成熟期，成長不再像過去那樣爆發。（本文撰寫時尚未看到最終表決結果。）",
+                                        "sources": [
+                                                {
+                                                        "name": "Unofficial Networks",
+                                                        "url": "https://unofficialnetworks.com/2026/11/02/vail-resorts-biggest-shareholder-backs-management-oasis/"
+                                                },
+                                                {
+                                                        "name": "KPCW",
+                                                        "url": "https://www.kpcw.org/ski-resorts/2026-11-03/oasis-removes-utah-based-nominees-in-vail-resorts-board-bid"
+                                                },
+                                                {
+                                                        "name": "The Colorado Sun",
+                                                        "url": "https://coloradosun.com/2026/06/26/takeover-reports-vail-resorts-stock/"
+                                                }
+                                        ]
+                                },
+                                {
+                                        "category": "pricing",
+                                        "discipline": "both",
+                                        "region": "🇺🇸 北美票價",
+                                        "title": "聯票反壟斷官司：Vail、Alterra 被控以聯票手法推高票價",
+                                        "summary": "科羅拉多聯邦法院有集體訴訟指控 Vail 與 Alterra 的聯票策略是反競爭手段。訴狀引用的數字指出，Vail 滑雪場單日票從 2019 年的 219 美元漲到 356 美元，Steamboat 從 159 美元漲到 339 美元。8 月另有一案，被告還包括 NSAA、Boyne、POWDR 與研究公司 RCC Associates，指控業者共享機密營收與成本資訊。Law360 報導，被告已聲請駁回並要求撤銷集體訴訟，原告正向法院反駁。",
+                                        "takeaway": "以上都是原告的指控，尚未有判決。但結果可能影響北美聯票與單日票的訂價方式，值得持續關注。",
+                                        "sources": [
+                                                {
+                                                        "name": "The Colorado Sun",
+                                                        "url": "https://coloradosun.com/?p=479838"
+                                                },
+                                                {
+                                                        "name": "The Inertia",
+                                                        "url": "https://www.theinertia.com/mountain/lawsuit-ski-industry-giants/"
+                                                },
+                                                {
+                                                        "name": "Law360",
+                                                        "url": "https://www.law360.com/articles/2513606/ski-pass-buyers-defend-antitrust-case-against-vail-alterra"
+                                                }
+                                        ]
+                                },
+                                {
+                                        "category": "pricing",
+                                        "discipline": "both",
+                                        "region": "🇯🇵 日本票價",
+                                        "title": "日本雪票持續上漲：新雪谷旺季 ¥13,500、白馬谷 ¥11,100",
+                                        "summary": "2026-27 雪季，新雪谷全山共通券旺季為 ¥13,500；HAKUBA VALLEY 全山共通券 ¥11,100（去年 ¥10,400，約 +7%）；志賀高原 18 雪場共通日券 ¥9,500（去年 ¥9,000，約 +6%），但線上日券只要 ¥8,500。札幌國際也漲到 ¥7,000。日媒觀察，大型雪場週末約 ¥8,000 會成為行情，去年最貴的留壽都今季價格當時還未公布。",
+                                        "takeaway": "線上購票與 IC 卡儲值的折扣越來越明顯。例如五龍、Hakuba47 窗口價 ¥10,000 含 ¥500 卡片押金，但用手上的 IC 卡線上儲值只要 ¥8,200。出發前先查官網有沒有線上價。",
+                                        "sources": [
+                                                {
+                                                        "name": "TABIRIS 全國雪票整理",
+                                                        "url": "https://tabiris.com/archives/skilift2027/"
+                                                },
+                                                {
+                                                        "name": "TABIRIS 志賀高原",
+                                                        "url": "https://tabiris.com/?p=65881"
+                                                },
+                                                {
+                                                        "name": "TABIRIS 白馬",
+                                                        "url": "https://tabiris.com/archives/happo2027/"
+                                                }
+                                        ]
+                                },
+                                {
+                                        "category": "climate",
+                                        "discipline": "both",
+                                        "region": "🇺🇸 北美雪況",
+                                        "title": "北美雪季搶先開跑：西岸受惠聖嬰預期，東岸被暖濕天氣拖慢",
+                                        "summary": "Arapahoe Basin 是美國最早開放的雪場，Mammoth 提前一週多在 11 月 5 日開季，Breckenridge、Copper 則是延後後才開放。內華達山脈 11 月中旬的冷鋒帶來大量降雪，Sugar Bowl 累積約 45 吋（112 公分）。不過波士頓媒體 11 月 27 日報導，新英格蘭部分雪場因 11 月偏暖偏濕而延後開幕。",
+                                        "takeaway": "媒體與雪場多預期今冬會有「超級聖嬰」，但單季預測仍有不確定性，要看實際降雪。",
+                                        "sources": [
+                                                {
+                                                        "name": "Snow-Forecast 北美週報 #339",
+                                                        "url": "https://www.snow-forecast.com/whiteroom/north-america-weekly-snow-roundup-339/"
+                                                },
+                                                {
+                                                        "name": "Snow-Forecast 北美週報 #341",
+                                                        "url": "https://www.snow-forecast.com/whiteroom/north-america-weekly-snow-roundup-341/"
+                                                },
+                                                {
+                                                        "name": "Boston.com",
+                                                        "url": "https://www.boston.com/travel/skiing/2026/11/27/some-ski-resorts-to-open-this-weekend-others-postponing-opening-day/"
+                                                }
+                                        ]
+                                },
+                                {
+                                        "category": "climate",
+                                        "discipline": "both",
+                                        "region": "🇨🇭 阿爾卑斯",
+                                        "title": "瑞士東部 11 月底積雪豐厚，為 1987 年以來少見",
+                                        "summary": "瑞士媒體 SRF 指出，瑞士雪場 11 月底有這麼多雪，是 1987 年以來罕見的情形，東瑞士雪場因此順利開季。Snow-Forecast 11 月 12 日的全球週報則指出，全球營運中的雪場已達 40 座。",
+                                        "takeaway": "單一年度的早雪不代表長期趨勢。Swissinfo 今年 2 月也報導，並非所有瑞士雪場都有長遠的未來，氣候變遷仍是歐洲低海拔雪場的長期壓力。",
+                                        "sources": [
+                                                {
+                                                        "name": "Swissinfo",
+                                                        "url": "https://www.swissinfo.ch/eng/various/ski-resorts-in-eastern-switzerland-kick-off-the-winter-season-with-plenty-of-snow/92452424"
+                                                },
+                                                {
+                                                        "name": "Snow-Forecast 全球週報 #340",
+                                                        "url": "https://www.snow-forecast.com/whiteroom/global-weekly-snow-roundup-340/"
+                                                }
+                                        ]
+                                },
+                                {
+                                        "category": "business",
+                                        "discipline": "both",
+                                        "region": "🇯🇵 越後湯澤",
+                                        "title": "YUZAWA SNOW LINK：湯澤高原、GALA 湯澤、石打丸山三區連通，12/26 開季",
+                                        "summary": "依官方新聞稿，YUZAWA SNOW LINK 連結湯澤高原、GALA 湯澤與石打丸山三個雪場，共 45 條雪道，2026-27 雪季將在 12 月 26 日開放，從東京搭新幹線約 71 分鐘可到。",
+                                        "takeaway": "這是越後湯澤另一條「多雪場連線」的選擇。新聞稿列出的三區不含岩原，岩原仍要看自己的雪票與營業資訊。",
+                                        "sources": [
+                                                {
+                                                        "name": "PR Newswire（轉載）",
+                                                        "url": "https://www.adnkronos.com/immediapress/eng/yuzawa-snow-link-connecting-three-ski-resorts-to-open-for-the-20262027-winter-season-on-december-26_13a9fsv8xajRx8eBxFn54u"
+                                                }
+                                        ]
+                                },
+                                {
+                                        "category": "tech",
+                                        "discipline": "ski",
+                                        "region": "⚙️ 雙板器材",
+                                        "title": "雙板雪靴趨勢：易穿脫與 BOA 旋鈕款擴大，租借裝備也跟進",
+                                        "summary": "evo 的 2026/27 器材預覽提到，Atomic 推出主打易穿脫的 Nexus 雪靴，Salomon 也有 BOA 旋鈕款式。產業雜誌 Ski Area Management 的租賃裝備專題指出，Head、Fischer 的 2026-27 租賃雪靴有 BOA 款，另外有雪靴與雙板廠商推出「進階租借（step-up）」新品。",
+                                        "takeaway": "租裝備時可以問店家有沒有 BOA 或易穿脫的雪靴，穿脫會輕鬆很多。",
+                                        "sources": [
+                                                {
+                                                        "name": "evo 2026/2027 雙板器材預覽",
+                                                        "url": "https://www.evo.com/blogs/reviews/ski-gear-preview"
+                                                },
+                                                {
+                                                        "name": "Ski Area Management 租賃裝備",
+                                                        "url": "https://www.saminfo.com/the-magazine/this-issue/whats-new-in-rental-gear-for-2026-27"
+                                                }
+                                        ]
+                                },
+                                {
+                                        "category": "business",
+                                        "discipline": "snowboard",
+                                        "region": "🏂 單板產業",
+                                        "title": "單板產業換手：Burton 新任 CEO、Mervin 易主、Armada 跨足單板",
+                                        "summary": "AP 報導，Burton 在 9 月 8 日任命曾任區域品牌經理的 Denny Bruce 為新任 CEO，公司即將迎來 50 週年。有產業社群文章指出，Lib Tech、GNU 的母公司 Mervin 已於 4 月宣布被私募公司 Spring Capital Group 收購（社群來源，請審慎看待）。evo 的預覽則顯示，以雙板聞名的 Armada 今年首度推出單板。",
+                                        "takeaway": "品牌換老闆不代表產品馬上改變，但長期可能影響定價、通路與品牌調性。",
+                                        "sources": [
+                                                {
+                                                        "name": "AP（WRAL 轉載）",
+                                                        "url": "https://www.wral.com/news/ap/6d5dd-burton-snowboards-tabs-denny-bruce-who-once-was-a-regional-brand-manager-to-be-its-ceo/"
+                                                },
+                                                {
+                                                        "name": "That Snowboarding Skool",
+                                                        "url": "https://www.skool.com/that-snowboarding-skool-7084/the-industry-is-moving-burton-mervin-and-the-quiet-unraveling-at-kent-outdoors"
+                                                },
+                                                {
+                                                        "name": "evo 2026/2027 單板預覽",
+                                                        "url": "https://www.evo.com/discover/snowboard/gear-preview"
+                                                }
+                                        ]
+                                },
+                                {
+                                        "category": "trends",
+                                        "discipline": "both",
+                                        "region": "🇰🇷 韓國",
+                                        "title": "韓國江原道雪場 11 月底陸續開幕",
+                                        "summary": "韓國中央日報報導，江原道的 Phoenix Snow Park、Mona YongPyong、High1 等雪場正準備 2026-27 雪季，預計從 11 月下旬開放，High1 目標 11 月 27 日開幕，天氣與造雪條件允許的話可能更早。",
+                                        "takeaway": "韓國雪場開季早，是亞洲雪友較早能滑到雪的選擇之一。",
+                                        "sources": [
+                                                {
+                                                        "name": "Korea JoongAng Daily",
+                                                        "url": "https://www.koreajoongangdaily.com/lifestyle/winter-is-coming-gangwon-ski-resorts-race-to-open/12970909"
+                                                }
+                                        ]
+                                }
+                        ]
+                }
+        ]
+};
 
+        const NEWS_CATS = {
+            business: '🏢 集團與雪場經營',
+            pricing: '🎫 票價與纜車',
+            climate: '🌨️ 氣候與雪況',
+            tech: '⚙️ 裝備科技',
+            trends: '📊 市場與趨勢'
+        };
+        const NEWS_DISCIPLINES = { both: '🎿🏂 單雙板', ski: '🎿 雙板', snowboard: '🏂 單板' };
+
+        let reportIssues = [];
+        let currentIssueId = null;
         let activeNewsCategory = 'all';
+        let activeDiscipline = 'all';
         let currentNewsIndex = 0;
         let isNewsGridMode = false;
 
+        function escapeHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function normalizeIssues(data) {
+            if (!data || !Array.isArray(data.issues)) return [];
+            return data.issues
+                .filter(i => i && i.id && Array.isArray(i.items) && i.items.length > 0)
+                .sort((a, b) => String(b.id).localeCompare(String(a.id)));
+        }
+
+        function getCurrentIssue() {
+            return reportIssues.find(i => i.id === currentIssueId) || reportIssues[0] || null;
+        }
+
         function getFilteredNews() {
-            if (activeNewsCategory === 'all') return industryNewsItems;
-            return industryNewsItems.filter(item => item.category === activeNewsCategory);
+            const issue = getCurrentIssue();
+            if (!issue) return [];
+            return issue.items.filter(item => {
+                const catOk = activeNewsCategory === 'all' || item.category === activeNewsCategory;
+                const d = item.discipline || 'both';
+                const discOk = activeDiscipline === 'all' || d === 'both' || d === activeDiscipline;
+                return catOk && discOk;
+            });
+        }
+
+        /* 下一期：每週五 09:00（台灣時間，UTC+8） */
+        function getNextIssueDate() {
+            const TW = 8 * 3600 * 1000;
+            const nowTw = new Date(Date.now() + TW);
+            const daysAhead = (5 - nowTw.getUTCDay() + 7) % 7;
+            let target = Date.UTC(nowTw.getUTCFullYear(), nowTw.getUTCMonth(), nowTw.getUTCDate() + daysAhead, 9, 0, 0);
+            if (target <= nowTw.getTime()) target += 7 * 86400000;
+            const t = new Date(target);
+            return `${t.getUTCMonth() + 1}/${t.getUTCDate()}（五）09:00`;
+        }
+
+        function renderSourceLinks(sources, dark) {
+            if (!Array.isArray(sources) || sources.length === 0) return '';
+            const links = sources
+                .filter(s => s && /^https?:\/\//i.test(s.url || ''))
+                .map(s => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 ${dark ? 'text-sky-300 hover:text-sky-200' : 'text-sky-700 hover:text-sky-900'}">${escapeHtml(s.name || '來源')}</a>`)
+                .join('<span class="mx-1.5 opacity-40">·</span>');
+            if (!links) return '';
+            return `<div class="mt-3 text-[11px] ${dark ? 'text-sky-200/80' : 'text-slate-500'}"><span class="font-bold">來源：</span>${links}</div>`;
         }
 
         function filterIndustryNews(cat) {
             activeNewsCategory = cat;
             currentNewsIndex = 0;
             document.querySelectorAll('.news-cat-btn').forEach(btn => {
-                if (btn.dataset.cat === cat) {
-                    btn.className = 'news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-900 text-white shadow-sm transition';
-                } else {
-                    btn.className = 'news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition';
-                }
+                btn.className = btn.dataset.cat === cat
+                    ? 'news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-900 text-white shadow-sm transition'
+                    : 'news-cat-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition';
             });
+            renderIndustryNews();
+        }
+
+        function filterDiscipline(disc) {
+            activeDiscipline = disc;
+            currentNewsIndex = 0;
+            document.querySelectorAll('.news-disc-btn').forEach(btn => {
+                btn.className = btn.dataset.disc === disc
+                    ? 'news-disc-btn px-3 py-1 rounded-full text-xs font-bold bg-sky-900 text-white transition'
+                    : 'news-disc-btn px-3 py-1 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition';
+            });
+            renderIndustryNews();
+        }
+
+        function selectIssue(id) {
+            currentIssueId = id;
+            currentNewsIndex = 0;
             renderIndustryNews();
         }
 
@@ -2118,11 +2302,10 @@
             const singleView = document.getElementById('newsSingleCardView');
             const gridView = document.getElementById('newsGridView');
             const btn = document.getElementById('btnToggleNewsMode');
-
             if (isNewsGridMode) {
                 singleView.classList.add('hidden');
                 gridView.classList.remove('hidden');
-                btn.textContent = '🃏 切換回「每日精選單卡」';
+                btn.textContent = '🃏 切換回「單則精選卡片」';
             } else {
                 singleView.classList.remove('hidden');
                 gridView.classList.add('hidden');
@@ -2131,23 +2314,18 @@
             renderIndustryNews();
         }
 
-        function selectTodayNews() {
-            activeNewsCategory = 'all';
-            filterIndustryNews('all');
-            const today = new Date();
-            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
-            currentNewsIndex = dayOfYear % industryNewsItems.length;
-            renderIndustryNews();
-        }
+        function firstNews() { currentNewsIndex = 0; renderIndustryNews(); }
 
         function prevNews() {
             const list = getFilteredNews();
+            if (list.length === 0) return;
             currentNewsIndex = (currentNewsIndex - 1 + list.length) % list.length;
             renderIndustryNews();
         }
 
         function nextNews() {
             const list = getFilteredNews();
+            if (list.length === 0) return;
             currentNewsIndex = (currentNewsIndex + 1) % list.length;
             renderIndustryNews();
         }
@@ -2164,104 +2342,252 @@
         }
 
         function renderIndustryNews() {
+            const issue = getCurrentIssue();
+            const singleEl = document.getElementById('newsSingleCardContent');
+            const gridEl = document.getElementById('newsGridView');
+            const metaEl = document.getElementById('newsIssueMeta');
+            const selectEl = document.getElementById('newsIssueSelect');
+            document.getElementById('newsNextIssueText').textContent = `下一期預計：${getNextIssueDate()}（台灣時間）`;
+
+            if (!issue) {
+                metaEl.textContent = '目前還沒有週報資料。';
+                singleEl.innerHTML = '<p class="text-sm text-sky-100">目前還沒有週報資料。</p>';
+                gridEl.innerHTML = '';
+                return;
+            }
+
+            selectEl.innerHTML = reportIssues.map(i =>
+                `<option value="${escapeHtml(i.id)}" ${i.id === issue.id ? 'selected' : ''}>${escapeHtml(i.id)}${i.label ? ' ' + escapeHtml(i.label) : ''}</option>`
+            ).join('');
+
+            metaEl.innerHTML = `<strong>${escapeHtml(issue.id)}${issue.label ? '・' + escapeHtml(issue.label) : ''}</strong>`
+                + (issue.period ? `｜${escapeHtml(issue.period)}` : '')
+                + (issue.intro ? `<br>${escapeHtml(issue.intro)}` : '');
+
             const list = getFilteredNews();
-            if (list.length === 0) return;
+            if (list.length === 0) {
+                singleEl.innerHTML = '<p class="text-sm text-sky-100">這個篩選條件下，本期沒有相關新聞，換個主題看看吧！</p>';
+                gridEl.innerHTML = '<p class="text-sm text-slate-500 md:col-span-2">這個篩選條件下，本期沒有相關新聞。</p>';
+                return;
+            }
             if (currentNewsIndex >= list.length) currentNewsIndex = 0;
 
             const item = list[currentNewsIndex];
-            document.getElementById('newsSingleCardContent').innerHTML = `
+            const catLabel = NEWS_CATS[item.category] || '📰 其他';
+            const discLabel = NEWS_DISCIPLINES[item.discipline || 'both'] || NEWS_DISCIPLINES.both;
+
+            singleEl.innerHTML = `
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <div class="flex items-center gap-2">
-                        <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold">${item.catLabel}</span>
-                        <span class="px-2.5 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-semibold">${item.region}</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold">${escapeHtml(catLabel)}</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-semibold">${escapeHtml(discLabel)}</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white/10 text-sky-200 text-xs font-semibold">${escapeHtml(item.region || '')}</span>
                     </div>
                     <span class="text-xs font-bold text-sky-300">第 ${currentNewsIndex + 1} / ${list.length} 則</span>
                 </div>
-                <h3 class="text-xl sm:text-2xl font-black text-white leading-snug mb-3">${item.title}</h3>
-                <p class="text-sm sm:text-base text-sky-100/90 leading-relaxed mb-5">${item.summary}</p>
+                <h3 class="text-xl sm:text-2xl font-black text-white leading-snug mb-3">${escapeHtml(item.title)}</h3>
+                <p class="text-sm sm:text-base text-sky-100/90 leading-relaxed mb-5">${escapeHtml(item.summary)}</p>
+                ${item.takeaway ? `
                 <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
-                    <div class="text-xs font-black text-amber-300 mb-1">🎿 與我們這趟岩原之旅的關聯：</div>
-                    <p class="text-xs sm:text-sm text-white/95 leading-relaxed">${item.takeaway}</p>
-                </div>
+                    <div class="text-xs font-black text-amber-300 mb-1">💡 重點觀察</div>
+                    <p class="text-xs sm:text-sm text-white/95 leading-relaxed">${escapeHtml(item.takeaway)}</p>
+                </div>` : ''}
+                ${renderSourceLinks(item.sources, true)}
             `;
 
-            document.getElementById('newsGridView').innerHTML = list.map((n, idx) => `
+            gridEl.innerHTML = list.map((n, idx) => `
                 <div class="bg-white rounded-2xl p-5 border border-sky-100 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-xs font-bold">${n.catLabel}</span>
-                            <span class="text-xs text-slate-400 font-bold">#${idx + 1} • ${n.region}</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-xs font-bold">${escapeHtml(NEWS_CATS[n.category] || '📰 其他')}</span>
+                            <span class="text-xs text-slate-400 font-bold">#${idx + 1} • ${escapeHtml(n.region || '')}</span>
                         </div>
-                        <h4 class="font-black text-sky-950 text-base mb-2 leading-snug">${n.title}</h4>
-                        <p class="text-xs text-slate-600 leading-relaxed mb-3">${n.summary}</p>
+                        <div class="text-[11px] font-bold text-slate-500 mb-1.5">${escapeHtml(NEWS_DISCIPLINES[n.discipline || 'both'] || NEWS_DISCIPLINES.both)}</div>
+                        <h4 class="font-black text-sky-950 text-base mb-2 leading-snug">${escapeHtml(n.title)}</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">${escapeHtml(n.summary)}</p>
                     </div>
-                    <div class="bg-amber-50 rounded-xl p-3 border border-amber-200/80 text-xs text-amber-950">
-                        <strong>💡 旅途亮點：</strong>${n.takeaway}
+                    <div>
+                        ${n.takeaway ? `<div class="bg-amber-50 rounded-xl p-3 border border-amber-200/80 text-xs text-amber-950"><strong>💡 重點觀察：</strong>${escapeHtml(n.takeaway)}</div>` : ''}
+                        ${renderSourceLinks(n.sources, false)}
                     </div>
                 </div>
             `).join('');
         }
 
-        /* ==========================================
-           4. 雪場生存隨堂考 (5 題互動測驗)
-           ========================================== */
-        const quizQuestions = [
-            {
-                q: '1. 在雪道上不小心跌倒想喘口氣休息時，應該怎麼做？',
-                options: [
-                    '原地坐著休息，順便拍張美照',
-                    '盡快起身或爬行移到「雪道兩側邊緣」再休息',
-                    '把雪板脫掉放在雪道正中間當作警示'
-                ],
-                answer: 1,
-                explanation: '雪道正中間是後方滑行者的必經路線，原地停留非常容易被撞傷！務必先移到雪道兩側、視線清楚處再休息。'
-            },
-            {
-                q: '2. 關於滑雪最裡面的「底層貼身衣物」，下列哪一種最不適合穿？',
-                options: [
-                    '純棉衛生衣或一般市售吸濕發熱衣',
-                    '美麗諾羊毛排汗衣',
-                    '運動用聚酯纖維排汗衣'
-                ],
-                answer: 0,
-                explanation: '滑雪屬於高耗能運動容易流汗，純棉與一般發熱衣吸汗後不容易乾，坐纜車吹風會讓你冷到發抖甚至失溫！'
-            },
-            {
-                q: '3. 在雪道上滑行時，誰擁有「路權（優先權）」？',
-                options: [
-                    '滑得比較快的老手優先',
-                    '在自己「前方／下方」的滑行者優先',
-                    '穿得比較亮眼的人優先'
-                ],
-                answer: 1,
-                explanation: '因為後方的人看得到前方，所以「前方／下方滑行者擁有絕對優先權」，後方的人有責任閃避並保持安全距離。'
-            },
-            {
-                q: '4. 搭乘吊椅纜車 (Chairlift) 時，安全護欄應該在什麼時候放下與拉起？',
-                options: [
-                    '全程都不用放下來，用手抓旁邊就好',
-                    '剛坐穩後立刻放下；快抵達終點「拉起標示牌」前再一起拉起',
-                    '還沒坐穩就先拉下來，到站後再慢慢找開關'
-                ],
-                answer: 1,
-                explanation: '坐穩後確認旁邊夥伴都準備好，再一起放下安全護欄；快到終點站看到標示牌時提前拉起，準備順勢滑下纜車。'
-            },
-            {
-                q: '5. 新手第一次去滑雪，對於「護具（防摔褲、護膝、安全帽）」的正確觀念是？',
-                options: [
-                    '穿護具看起來很笨重，等真的摔痛了再買就好',
-                    '岩原雪道很寬，所以完全不需要戴安全帽',
-                    '新手一定會摔倒，穿好護具能大幅減輕疼痛與恐懼，學得更快！'
-                ],
-                answer: 2,
-                explanation: '防摔褲保護尾椎、護膝保護膝蓋、安全帽保護頭部！不怕摔痛才能放膽練習動作，進步速度會快非常多。'
+        async function initIndustryReport() {
+            reportIssues = normalizeIssues(EMBEDDED_REPORT);
+            currentIssueId = reportIssues.length ? reportIssues[0].id : null;
+            renderIndustryNews();
+            try {
+                const res = await fetch('weekly-report.json', { cache: 'no-store' });
+                if (!res.ok) return;
+                const remote = normalizeIssues(await res.json());
+                if (remote.length === 0) return;
+                const hadLatestSelected = !currentIssueId || currentIssueId === reportIssues[0].id;
+                reportIssues = remote;
+                if (hadLatestSelected || !reportIssues.some(i => i.id === currentIssueId)) {
+                    currentIssueId = reportIssues[0].id;
+                }
+                currentNewsIndex = 0;
+                renderIndustryNews();
+            } catch (e) {
+                /* 直接用檔案開啟（file://）或離線時讀不到 JSON，維持內建資料即可 */
             }
+        }
+
+        /* ==========================================
+           4. 滑雪小知識隨堂考（每天 09:00 台灣時間更新題組）
+           題庫 QUIZ_BANK；每天依「台灣時間 09:00 為分界的日期」固定抽 5 題，
+           同一天內所有人看到的題目相同，隔天自動換一組，題庫輪完一輪前不重複。
+           ========================================== */
+        const QUIZ_BANK = [
+            /* ---------- 安全與禮儀 ---------- */
+            { c: '安全', q: '在雪道上不小心跌倒想喘口氣休息時，應該怎麼做？', a: '盡快起身或爬行移到「雪道兩側邊緣」再休息', w: ['原地坐著休息，順便拍張美照', '把雪板脫掉放在雪道正中間當作警示'], e: '雪道正中間是後方滑行者的必經路線，原地停留非常容易被撞傷！務必先移到雪道兩側、視線清楚處再休息。' },
+            { c: '穿著', q: '滑雪最裡面的「底層貼身衣物」，下列哪一種最不適合？', a: '純棉衛生衣或一般市售吸濕發熱衣', w: ['美麗諾羊毛排汗衣', '運動用聚酯纖維排汗衣'], e: '滑雪容易流汗，純棉吸汗後不易乾，坐纜車吹風會讓你冷到發抖甚至失溫。' },
+            { c: '安全', q: '在雪道上滑行時，誰擁有「路權（優先權）」？', a: '在自己「前方／下方」的滑行者', w: ['滑得比較快的老手', '穿得比較亮眼的人'], e: '後方的人看得到前方，所以前方／下方的滑行者擁有優先權，後方的人有責任閃避並保持安全距離。' },
+            { c: '安全', q: '搭乘吊椅纜車時，安全護欄應該在什麼時候放下與拉起？', a: '坐穩後放下；快抵達終點、看到提示牌前再拉起', w: ['全程都不用放下來，用手抓旁邊就好', '還沒坐穩就先拉下來，到站後再慢慢找開關'], e: '坐穩並確認同伴都準備好再放下護欄；接近終點站時提前拉起，準備順勢滑下纜車。' },
+            { c: '護具', q: '新手第一次滑雪，對「護具（防摔褲、護膝、安全帽）」的正確觀念是？', a: '新手一定會摔倒，穿好護具能減輕疼痛與恐懼，學得更快', w: ['穿護具看起來很笨重，摔痛了再買就好', '雪道很寬，所以完全不需要戴安全帽'], e: '防摔褲保護尾椎、護膝保護膝蓋、安全帽保護頭部。不怕摔痛才能放膽練習。' },
+            { c: '安全', q: '要從支線雪道匯入主雪道，或在坡頂出發時，應該先做什麼？', a: '先回頭看上方有沒有來車，再安全地切入', w: ['直接衝進去，後面的人會閃', '閉上眼睛一口氣滑過去'], e: '上方滑來的人擁有路權，匯入雪道前一定要先確認後方來車。' },
+            { c: '安全', q: '在雪道上要暫停，哪裡最適合停下來？', a: '雪道邊緣、視線清楚的地方', w: ['坡度突然變緩的轉角正下方（視線死角）', '雪道正中間的緩坡上'], e: '不要停在突起地形的正下方或轉角死角，後方滑來的人看不到你。' },
+            { c: '裝備', q: '雙板固定器上的「雪板煞車（ski brake）」是做什麼用的？', a: '雪靴脫離固定器時彈出，避免雪板自己滑走', w: ['讓雪板滑得更快', '固定雪靴不讓它脫離'], e: '雪板脫落後若沒有煞車，會順著斜坡一路滑下去，可能傷到別人。' },
+            { c: '安全', q: '看到雪道被繩子圍起來、或掛著「CLOSED」標示，應該怎麼做？', a: '尊重封閉標示，不要越過', w: ['趁沒人看到偷偷鑽過去', '只要自己技術好就可以進去'], e: '封閉通常是因為雪崩風險、落石、雪況不佳或救援作業，擅闖可能危及自己與救難人員。' },
+            { c: '安全', q: '在深雪樹林區滑行時，「樹洞（tree well）」是什麼風險？', a: '樹幹周圍的深雪凹洞，人跌進去可能倒栽被困住', w: ['樹上掉下來的松果', '專門給動物冬眠的洞穴'], e: '在樹林深雪區滑行建議不要落單，並保持與同伴互相看得到的距離。' },
+            { c: '安全', q: '陰天沒有太陽時，滑雪還需要擦防曬嗎？', a: '需要，雲層擋不住大部分紫外線，雪面還會反射', w: ['不需要，沒太陽就不會曬傷', '只有眼睛要保護，臉不用'], e: '雪面會反射紫外線，高海拔紫外線也更強，陰天一樣可能曬傷。' },
+            { c: '安全', q: '「Your Responsibility Code」滑雪責任守則的核心精神是？', a: '控制好速度與方向，能閃避前方的人與障礙物', w: ['越快越安全', '前面的人要自己閃我'], e: '每個人都要依自己的能力與雪道狀況控制速度，確保能安全停下或閃避。' },
+            { c: '單板', q: '單板滑手下吊椅纜車前，通常要怎麼準備？', a: '把後腳解開，放在板上止滑墊，用前腳滑出去', w: ['兩腳都解開，抱著板子跳下去', '整個人躺在椅子上'], e: '前腳固定、後腳放在止滑墊上，可以像滑板一樣借力滑出下車區。' },
+            { c: '安全', q: '在斜坡上暫放雪板（休息或吃飯時），比較好的方式是？', a: '橫放在斜坡上（與坡度垂直），或固定器朝上', w: ['順著坡度擺放，雪板才會乖乖不動', '隨意往坡道上一丟'], e: '雪板橫放或固定器朝上，比較不會滑走，避免撞到別人。' },
+            { c: '安全', q: '雪道上突然起大霧、風雪視線很差（whiteout），最好的做法是？', a: '放慢速度、沿著雪道標示桿或邊界前進', w: ['加速衝出霧區', '把雪鏡拿掉看得更清楚'], e: '視線差時地形起伏很難判斷，降速並沿著標示桿走最安全。' },
+            /* ---------- 技巧 ---------- */
+            { c: '單板', q: '單板站姿中，「Regular」指的是哪一種？', a: '左腳在前', w: ['右腳在前', '雙腳平行並排'], e: 'Regular 是左腳在前，Goofy 是右腳在前。可以請朋友從背後輕推一下，看哪隻腳自然踏出去來判斷。' },
+            { c: '雙板', q: '雙板「犁式（Snowplow / Pizza）」要減速時，雪板應該怎麼擺？', a: '板頭靠近、板尾向外打開成 V 字', w: ['兩板完全平行並攏', '板頭向外打開、板尾併攏'], e: '板尾打開角度越大，阻力越大、速度越慢；這是雙板初學最基本的煞車方式。' },
+            { c: '單板', q: '單板初學常練的「落葉飄（Falling Leaf）」是練什麼？', a: '板刃橫對斜坡，左右擺動緩慢下滑，練習控制板刃', w: ['在空中轉圈圈', '倒著滑下去'], e: '落葉飄能讓你熟悉前刃與後刃的控制，是學轉彎前的基本功。' },
+            { c: '技巧', q: '滑雪時的基本姿勢，重心應該怎麼放？', a: '膝蓋微彎、身體微微前傾，保持重心在雙腳中間偏前', w: ['腰桿打直，身體往後仰', '雙腳僵直，重心放在腳跟'], e: '微彎的膝蓋像避震器，身體重心不能往後仰，否則難以控制雪板。' },
+            { c: '單板', q: '單板的「Heelside（後刃）」指的是？', a: '用腳跟側的板刃施力，背對下坡方向的那一側', w: ['用腳尖側的板刃', '雪板的板尾'], e: '單板有 Toeside（前刃，腳尖側）與 Heelside（後刃，腳跟側），學習轉彎就是在兩者間切換。' },
+            { c: '技巧', q: '「Carving（刻滑）」和「Skidding（側滑）」的差別是？', a: 'Carving 靠板刃切入雪面留下細線；Skidding 是板子側向滑動刮過雪面', w: ['Carving 只能在粉雪滑', 'Skidding 一定比較快'], e: '刻滑效率高、轉彎乾淨；側滑則是初學者常見的減速與轉彎方式。' },
+            { c: '安全', q: '單板新手最常見的受傷部位是？', a: '手腕（跌倒時下意識用手撐地）', w: ['耳朵', '腳趾'], e: '跌倒時盡量收手、屁股或側身著地，不要伸直手臂撐地；也可以戴護腕。' },
+            { c: '技巧', q: '滑「蘑菇（Moguls，雪包）」時，腿部應該扮演什麼角色？', a: '像避震器，吸收凹凸並保持上半身穩定', w: ['像木棍一樣僵硬', '完全不要彎膝'], e: '膝蓋彎曲伸展吸收雪包起伏，讓上半身盡量保持平穩。' },
+            { c: '技巧', q: '在粉雪裡滑行，為了讓板頭浮起來，重心要怎麼調整？', a: '稍微往後移，讓板頭抬起來', w: ['整個人往前趴', '站在板頭上方'], e: '在粉雪中重心略後移，板頭才不容易埋進雪裡。' },
+            { c: '裝備', q: '為什麼雪板的邊刃需要定期磨刃（edge tuning）？', a: '銳利的邊刃才能在冰硬雪面咬住雪、穩定轉彎', w: ['讓雪板更好看', '讓雪板更重比較穩'], e: '邊刃鈍了在硬雪或冰面很容易打滑，磨刃是維持抓地力的重要保養。' },
+            { c: '技巧', q: '從犁式進階到平行轉彎，重點是？', a: '兩隻雪板逐漸保持平行，靠邊刃與重心轉移控制轉彎', w: ['一直用犁式，只是速度加快', '把雪杖丟掉就會平行'], e: '平行轉彎需要穩定的重心移轉與板刃控制，通常在熟悉犁式與半犁式之後再練。' },
+            /* ---------- 裝備 ---------- */
+            { c: '裝備', q: '雪板「打蠟」的主要目的是什麼？', a: '減少板底與雪的摩擦並保護板底', w: ['讓雪板變重比較穩', '讓板子更容易生鏽'], e: '打蠟能提高滑行速度，也能保護板底（base），延長雪板壽命。' },
+            { c: '裝備', q: '陰天或光線很平的日子，雪鏡鏡片比較適合哪種顏色？', a: '黃色、玫瑰色等能增強對比的鏡片', w: ['全黑的深色鏡片', '鏡片顏色完全沒差'], e: '低光源時增強對比有助看清雪面起伏。晴天強光則適合較深的鏡片。' },
+            { c: '護具', q: '頭盔上標示的「MIPS」技術，主要是為了？', a: '降低撞擊時旋轉力量對大腦的傷害', w: ['讓頭盔更輕', '讓頭盔可以放音樂'], e: 'MIPS（多向衝擊保護系統）在頭盔內增加一層可滑動的結構，以減少旋轉衝擊。' },
+            { c: '穿著', q: '雪襪的正確穿法比較接近哪一種？', a: '一雙專用滑雪襪即可，不要重疊穿很多雙', w: ['越多雙越保暖，穿三雙', '穿棉質運動短襪'], e: '穿太多雙會擠壓腳、影響血液循環反而更冷，且棉襪濕了不易乾。' },
+            { c: '裝備', q: '雪靴上的 BOA 旋鈕系統，主要是什麼設計？', a: '用鋼絲與旋鈕收緊，微調鬆緊更方便', w: ['加熱雪靴的電池', '自動調整雪板寬度'], e: 'BOA 可以快速、均勻地調整包覆度，近年在單板與雙板雪靴都很常見。' },
+            { c: '單板', q: '單板選板時，「板寬」與雪靴尺寸要配合是為了避免什麼？', a: '轉彎時靴頭或靴跟刮到雪面（toe/heel drag）', w: ['板子太重', '固定器變色'], e: '板寬太窄，轉彎傾斜時靴子會碰到雪，容易絆倒；太寬則轉換板刃較吃力。' },
+            { c: '雙板', q: '初學者選雙板長度，常見的建議大約是多高？', a: '約下巴到鼻子的高度', w: ['比頭頂高 30 公分以上', '只到膝蓋'], e: '較短的雪板更容易控制與轉彎，適合初學；速度與穩定需求高再逐步加長。' },
+            { c: '雙板', q: '雙板固定器的「DIN 值」代表什麼？', a: '固定器釋放（脫開）所需力量的設定值', w: ['雪板的價格', '雪板的寬度'], e: 'DIN 值需依體重、身高、年齡與滑行程度設定，並由專業技師調整，不要自己亂調。' },
+            { c: '裝備', q: '雪板「Rocker（反弓）」設計的特色是？', a: '板頭、板尾翹起，粉雪浮力好、容錯高', w: ['整片板子是平的', '只適合冰硬雪面'], e: 'Rocker 讓板頭容易浮起，轉彎也比較輕鬆；Camber（正弓）則抓地力與反彈力較強。' },
+            { c: '單板', q: '單板的站姿寬度（stance width）一般起點是？', a: '大約與肩同寬', w: ['雙腳盡量併攏', '越寬越好，要超過兩公尺'], e: '肩寬是常見的起點，再依個人舒適度與滑行風格微調。' },
+            { c: '穿著', q: '一般來說，滑雪「連指手套（mitten）」和「五指手套」比，哪個較保暖？', a: '連指手套，因為手指聚在一起互相取暖', w: ['五指手套，手指分開比較透氣暖', '兩者完全一樣'], e: '連指手套保暖度通常較好，五指手套則操作較靈活。' },
+            { c: '穿著', q: '滑雪服標示的「防水指數（mm）」，數字代表什麼？', a: '數字越高，布料耐水壓越高、防水越好', w: ['數字越高越輕', '數字越高越透氣'], e: '一般滑雪服常見防水指數約 10,000mm 以上，並依雪況與天氣選擇。' },
+            { c: '穿著', q: '滑雪標準的「三層穿搭」是哪三層？', a: '排汗層、保暖層、防風防水外層', w: ['棉質層、棉質層、棉質層', '泳衣、浴袍、羽絨外套'], e: '三層分別負責排汗、保暖、擋風雨，可依溫度增減中間層。' },
+            /* ---------- 氣候與地形 ---------- */
+            { c: '氣候', q: '日本海側雪場（如越後湯澤）降大雪的主要原因是？', a: '西伯利亞冷空氣吹過日本海吸飽水氣，撞山後降雪', w: ['附近有很多溫泉', '距離東京比較近'], e: '冷氣團越過相對溫暖的日本海會吸收大量水氣，遇到山脈被抬升冷卻後形成豪雪。' },
+            { c: '氣候', q: '氣溫極低、水分少的環境，通常形成哪種雪？', a: '輕盈乾爽的粉雪（powder）', w: ['濕重的雪泥', '堅硬的冰殼'], e: '低溫乾燥的雪結晶較蓬鬆，是滑雪愛好者最愛的雪質。' },
+            { c: '地形', q: '北美雪場的雪道標示，「藍色方塊」通常代表？', a: '中級雪道', w: ['初級雪道', '最難的專家級雪道'], e: '北美：綠圓＝初級、藍方＝中級、黑鑽＝高級、雙黑鑽＝專家級。' },
+            { c: '地形', q: '「Corduroy（燈芯絨雪道）」指的是？', a: '壓雪車整理後呈現的條紋狀平整雪面', w: ['一種雪衣布料', '山頂的冰雪雕刻'], e: '清晨剛整理好的雪道像燈芯絨一樣，是很多人愛的刻滑時間。' },
+            { c: '氣候', q: '「Flat light（平光）」是什麼狀況？', a: '光線均勻，雪面起伏看起來變得很平，難以判斷地形', w: ['天氣太熱', '雪鏡起霧'], e: '陰天或雲層厚時容易出現，遇到時降速並換對比較高的鏡片。' },
+            { c: '氣候', q: '造雪機造出的「人工雪」和天然雪相比，通常特色是？', a: '顆粒較密實、較不容易融化', w: ['比天然雪更輕盈蓬鬆', '一定是彩色的'], e: '人工雪較密實耐用，雪況也比較穩定，是許多雪場確保開季的重要方式。' },
+            { c: '氣候', q: '一般來說，海拔每升高 1,000 公尺，氣溫大約會下降多少？', a: '約 6°C', w: ['約 0.5°C', '約 30°C'], e: '山頂比山腳冷很多，穿搭要為山頂的低溫與強風做準備。' },
+            { c: '安全', q: '雪崩最常發生的坡度大約落在？', a: '約 30 至 45 度', w: ['約 5 至 10 度', '完全平坦的地方'], e: '這個坡度範圍最容易發生雪崩，這也是雪崩預報與野雪安全教育很重視坡度的原因。' },
+            { c: '氣候', q: '春天的「春雪（corn snow）」通常有什麼特性？', a: '早上較硬、中午後融化變軟，最佳時段在上午中段', w: ['全天都像粉雪一樣輕', '雪永遠不會融'], e: '春雪經過凍融循環，最好滑的時間要抓準，太晚雪會變得過軟過濕。' },
+            { c: '氣候', q: '「Snow Farming（存雪）」技術是做什麼的？', a: '春天把雪堆起來覆蓋保溫，留到秋天提早開季', w: ['在田裡種雪', '把雪賣給別的國家'], e: '覆蓋木屑或保溫毯可以保留大量雪量，讓雪場在天然降雪前就能開放部分雪道。' },
+            /* ---------- 產業、歷史與文化 ---------- */
+            { c: '產業', q: 'Ikon Pass 是哪家集團推出的聯票？', a: 'Alterra Mountain Company', w: ['Vail Resorts', '日本滑雪協會'], e: 'Epic Pass 屬於 Vail Resorts，Ikon Pass 屬於 Alterra，是北美兩大聯票體系。' },
+            { c: '歷史', q: '現代單板的早期前身「Snurfer」大約出現在哪個年代？', a: '1960 年代', w: ['1920 年代', '2000 年代'], e: 'Snurfer 於 1965 年問世，被視為現代單板運動的重要起點之一。' },
+            { c: '歷史', q: '單板滑雪首次成為冬季奧運正式項目是哪一屆？', a: '1998 年長野冬奧', w: ['1948 年聖莫里茲冬奧', '2014 年索契冬奧'], e: '單板在 1998 年的長野冬奧首次成為正式項目，而長野也在日本。' },
+            { c: '歷史', q: '日本滑雪運動的發展常提到 1911 年在新潟高田的哪段故事？', a: '奧地利軍官 Lerch 在當地指導日本軍人滑雪', w: ['第一座滑雪電梯在此啟用', '第一場單板比賽在此舉行'], e: '新潟的高田被視為日本滑雪的發源地之一，與越後湯澤同在新潟縣。' },
+            { c: '文化', q: '川端康成的小說《雪國》故事背景，常被認為與哪裡有關？', a: '越後湯澤', w: ['北海道札幌', '長野白馬'], e: '《雪國》開頭那句越過隧道進入雪國的描寫，與越後湯澤一帶的風景密切相關。' },
+            { c: '產業', q: '什麼是 Gondola（廂式纜車）？', a: '有封閉車廂的纜車，可避風雨', w: ['沒有車廂的拖牽繩', '威尼斯的船'], e: 'Gondola 是封閉式車廂纜車，吊椅式（chairlift）則是露天座椅。' },
+            { c: '文化', q: '「Après-ski」指的是什麼？', a: '滑完雪後的社交放鬆活動，例如喝東西、聽音樂', w: ['滑雪前的暖身操', '雪板保養流程'], e: 'Après-ski 在法文意思是「滑雪之後」，歐洲雪場特別重視這種文化。' },
+            { c: '文化', q: '歐洲人說的「Piste」通常指什麼？', a: '壓雪整理過的滑雪雪道', w: ['野雪區', '雪地車'], e: 'Piste 是整理過、有標示的雪道；Off-piste 則是雪道以外的野雪。' },
+            { c: '產業', q: '想在 6 至 9 月滑雪，常見的選擇是？', a: '南半球的智利、阿根廷、紐西蘭、澳洲', w: ['北半球的雪場，夏天都開', '只能去室內雪場'], e: '南半球季節相反，6 至 9 月是它們的冬季，許多北半球選手也會去那裡訓練。' },
+            { c: '單板', q: '單板比賽中的「Slopestyle（坡面障礙技巧）」是在什麼場地比？', a: '有跳台與障礙道具（rail、box 等）的賽道', w: ['U 形的雪槽', '平坦的越野道'], e: 'U 形雪槽是 Halfpipe；Slopestyle 則是在一連串跳台與道具上完成技巧。' },
+            { c: '產業', q: '雪場想降低對冬季天氣的依賴，常見的「Green Season」策略是？', a: '夏秋季經營登山車、滑索、景觀纜車等活動', w: ['全年關門', '冬天也賣冰淇淋就好'], e: '夏季開發山岳觀光與活動，可以讓纜車等設施全年創造營收。' }
         ];
 
+        const QUIZ_PER_DAY = 5;
+        const QUIZ_RESET_MS = 3600 * 1000;   // 台灣 09:00 = UTC 01:00
+        const QUIZ_STORAGE_KEY = 'iwappara_daily_quiz';
+
+        function getQuizDayNumber() {
+            return Math.floor((Date.now() - QUIZ_RESET_MS) / 86400000);
+        }
+
+        function mulberry32(seed) {
+            let a = seed >>> 0;
+            return function () {
+                a = (a + 0x6D2B79F5) | 0;
+                let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        function seededShuffle(arr, seed) {
+            const a = arr.slice();
+            const rnd = mulberry32(seed);
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(rnd() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function buildDailyQuiz(dayNum) {
+            const N = QUIZ_BANK.length;
+            const picked = [];
+            let g = dayNum * QUIZ_PER_DAY;
+            while (picked.length < QUIZ_PER_DAY && g < dayNum * QUIZ_PER_DAY + N) {
+                const cycle = Math.floor(g / N);
+                const pos = ((g % N) + N) % N;
+                const order = seededShuffle(Array.from({ length: N }, (_, i) => i), cycle + 1);
+                const idx = order[pos];
+                if (!picked.includes(idx)) picked.push(idx);
+                g++;
+            }
+            return picked.map(idx => {
+                const src = QUIZ_BANK[idx];
+                const options = seededShuffle([src.a].concat(src.w), dayNum * 1000 + idx);
+                return { cat: src.c, q: src.q, options, answer: options.indexOf(src.a), explanation: src.e };
+            });
+        }
+
+        let quizDayNum = getQuizDayNumber();
+        let quizQuestions = buildDailyQuiz(quizDayNum);
         let quizUserAnswers = {};
+
+        function loadQuizProgress() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(QUIZ_STORAGE_KEY) || 'null');
+                if (saved && saved.day === quizDayNum && saved.answers) quizUserAnswers = saved.answers;
+                else quizUserAnswers = {};
+            } catch (e) { quizUserAnswers = {}; }
+        }
+
+        function saveQuizProgress() {
+            try {
+                localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify({ day: quizDayNum, answers: quizUserAnswers }));
+            } catch (e) { /* 忽略儲存失敗 */ }
+        }
+
+        function updateQuizHeaderInfo() {
+            const dateEl = document.getElementById('quizDateText');
+            const nextEl = document.getElementById('quizNextText');
+            if (!dateEl || !nextEl) return;
+            const d = new Date(quizDayNum * 86400000 + QUIZ_RESET_MS + 8 * 3600000);
+            dateEl.textContent = `${d.getUTCMonth() + 1}/${d.getUTCDate()} 題組`;
+            const remain = (quizDayNum + 1) * 86400000 + QUIZ_RESET_MS - Date.now();
+            const h = Math.max(0, Math.floor(remain / 3600000));
+            const m = Math.max(0, Math.floor((remain % 3600000) / 60000));
+            nextEl.textContent = `下次更新：每天 09:00（台灣時間），約 ${h} 小時 ${m} 分後`;
+        }
 
         function renderQuiz() {
             const container = document.getElementById('quizContainer');
+            updateQuizHeaderInfo();
             container.innerHTML = quizQuestions.map((item, qIdx) => {
                 const userAnswer = quizUserAnswers[qIdx];
                 const isAnswered = userAnswer !== undefined;
@@ -2269,23 +2595,21 @@
                 const optionsHtml = item.options.map((opt, optIdx) => {
                     let btnClass = 'bg-slate-50 hover:bg-sky-50 border-slate-200 text-slate-700';
                     let icon = '';
-
                     if (isAnswered) {
                         if (optIdx === item.answer) {
                             btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
                             icon = '✅ ';
-                        } else if (optIdx === userAnswer && optIdx !== item.answer) {
+                        } else if (optIdx === userAnswer) {
                             btnClass = 'bg-rose-50 border-rose-400 text-rose-900';
                             icon = '❌ ';
                         } else {
                             btnClass = 'bg-slate-50 border-slate-100 text-slate-400 opacity-70';
                         }
                     }
-
                     return `
                         <button onclick="answerQuiz(${qIdx}, ${optIdx})" ${isAnswered ? 'disabled' : ''}
                             class="w-full text-left px-4 py-3 rounded-xl border-2 text-sm transition ${btnClass} ${isAnswered ? 'cursor-default' : 'cursor-pointer active:scale-[0.99]'}">
-                            ${icon}${opt}
+                            ${icon}${escapeHtml(opt)}
                         </button>
                     `;
                 }).join('');
@@ -2296,13 +2620,14 @@
                             ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
                             : 'bg-rose-50 text-rose-900 border border-rose-200'
                     }">
-                        <strong>${userAnswer === item.answer ? '🎉 答對了！' : '💡 正確觀念：'}</strong>${item.explanation}
+                        <strong>${userAnswer === item.answer ? '🎉 答對了！' : '💡 正確觀念：'}</strong>${escapeHtml(item.explanation)}
                     </div>
                 ` : '';
 
                 return `
                     <div class="pb-6 border-b border-slate-100 last:border-b-0 last:pb-0">
-                        <h3 class="font-bold text-sky-950 text-base mb-3">${item.q}</h3>
+                        <div class="mb-1.5"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold">${escapeHtml(item.cat)}</span></div>
+                        <h3 class="font-bold text-sky-950 text-base mb-3">${qIdx + 1}. ${escapeHtml(item.q)}</h3>
                         <div class="space-y-2">${optionsHtml}</div>
                         ${feedbackHtml}
                     </div>
@@ -2315,6 +2640,7 @@
         function answerQuiz(qIdx, optIdx) {
             if (quizUserAnswers[qIdx] !== undefined) return;
             quizUserAnswers[qIdx] = optIdx;
+            saveQuizProgress();
             renderQuiz();
         }
 
@@ -2336,15 +2662,15 @@
 
             let title = '';
             let msg = '';
-            if (score === 5) {
-                title = '🏆 岩原雪道守護者';
-                msg = '滿分過關！你的滑雪安全觀念已經比很多老手還紮實，準備好去吃山腰披薩了！';
+            if (score === quizQuestions.length) {
+                title = '🏆 滑雪百科達人';
+                msg = '全部答對！今天的滑雪知識你都掌握了，明天上午 9 點再來挑戰新的題組！';
             } else if (score >= 3) {
                 title = '🎿 準備起飛的滑雪新星';
-                msg = '觀念很不錯喔！把剛剛答錯的小細節記起來，這趟岩原之旅一定會玩得超盡興！';
+                msg = '觀念很不錯喔！把答錯的小細節記起來，明天會有全新的題目等你。';
             } else {
                 title = '❄️ 熱血見習滑雪手';
-                msg = '沒關係，現在先答錯總比在雪道上摔痛好！可以再重測一次把安全觀念記牢喔！';
+                msg = '沒關係，現在答錯總比在雪道上吃虧好！看看解析，可以重新作答今天的題組。';
             }
 
             document.getElementById('quizTitleBadge').textContent = title;
@@ -2354,8 +2680,30 @@
 
         function resetQuiz() {
             quizUserAnswers = {};
+            saveQuizProgress();
             renderQuiz();
             document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        /* 頁面開著跨過 09:00 時，自動換成新的題組 */
+        function refreshQuizIfNewDay() {
+            const today = getQuizDayNumber();
+            if (today !== quizDayNum) {
+                quizDayNum = today;
+                quizQuestions = buildDailyQuiz(quizDayNum);
+                quizUserAnswers = {};
+                renderQuiz();
+            } else {
+                updateQuizHeaderInfo();
+            }
+        }
+
+        function initDailyQuiz() {
+            quizDayNum = getQuizDayNumber();
+            quizQuestions = buildDailyQuiz(quizDayNum);
+            loadQuizProgress();
+            renderQuiz();
+            setInterval(refreshQuizIfNewDay, 60 * 1000);
         }
 
         /* ==========================================
@@ -2644,8 +2992,8 @@
             renderCheckins();
             updateLayering(Number(tempSlider.value));
             renderPackingList();
-            selectTodayNews();
-            renderQuiz();
+            initIndustryReport();
+            initDailyQuiz();
             filterFood('all');
         });
     </script>
